@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_bg">#FFFFFF</color>
+    <color name="bg_calc">#2C2C2E</color>
+    <color name="bg_notes">#FFC83D</color>
+    <color name="bg_weather">#3A86F7</color>
+    <color name="bg_clock">#1C1C1E</color>
+</resources>

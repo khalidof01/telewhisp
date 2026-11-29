@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- phone in dark mode: a light cursor handle and a dark window while the app opens -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#141414</item>
+        <item name="android:colorPrimaryDark">#141414</item>
+        <item name="android:colorAccent">#E6E6E6</item>
+        <item name="android:colorControlActivated">#E6E6E6</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

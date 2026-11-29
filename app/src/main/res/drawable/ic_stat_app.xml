@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the status-bar icon: the app's lock-and-speech-bubble, as one white shape (Android draws it in the bar's colour) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <group android:translateX="-11.52" android:translateY="-2.40" android:scaleX="0.0392" android:scaleY="0.0392">
+    <path android:pathData="M487,300 V210 A113,113 0 0 1 713,210 V300" android:strokeColor="#FFFFFF" android:strokeWidth="50"/>
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M470,288 H730 Q790,288 790,348 V488 Q790,548 730,548 H592 L500,628 Q488,638 488,622 V548 H470 Q410,548 410,488 V348 Q410,288 470,288 Z M488,425 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z M570,425 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z M652,425 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z"/>
+  </group>
+</vector>

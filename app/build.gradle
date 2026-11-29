@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hamsa.chat'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.hamsa.chat'
+        minSdk 24
+        targetSdk 36
+        versionCode 92
+        versionName '1.3.5'
+    }
+
+    // One fixed signing key, so every new build installs over the old one and keeps your chats.
+    // Keep this repository PRIVATE: whoever has this key can sign apps that look like updates of Hamsa.
+    // The key file and its passwords are not in the code: the build takes them from the repository's secrets
+    // (HAMSA_KEYSTORE_B64, HAMSA_STORE_PASS, HAMSA_KEY_PASS).
+    signingConfigs {
+        hamsa {
+            storeFile file('hamsa.keystore')
+            storePassword System.getenv('HAMSA_STORE_PASS')
+            keyAlias 'hamsa'
+            keyPassword System.getenv('HAMSA_KEY_PASS')
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Two editions from the same code:
+    //   github - the full app you share yourself (can send its own APK file to friends)
+    //   play   - the Google Play edition (no APK sharing, no install-packages permission)
+    flavorDimensions = ['store']
+    productFlavors {
+        github {
+            dimension 'store'
+        }
+        play {
+            dimension 'store'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.hamsa
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.hamsa
+        }
+    }
+
+    // release builds: don't let a lint warning stop the build in GitHub Actions
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // offline QR decoding for pairing (Apache-2.0, no network, no services)
+    implementation 'com.google.zxing:core:3.5.3'
+    // messages without internet: finds nearby Hamsa phones over Bluetooth / Wi-Fi (no pairing)
+    implementation 'com.google.android.gms:play-services-nearby:19.5.1'
+    // Google Play flagged the old versions that come in through Play services (activity 1.0.0, fragment 1.1.0):
+    // ask for current ones instead
+    implementation 'androidx.activity:activity:1.13.0'
+    implementation 'androidx.fragment:fragment:1.9.1'
+    // Google Play edition only: when a newer version is on Play, Play's own "update" window opens in the app
+    playImplementation 'com.google.android.play:app-update:2.1.0'
+}

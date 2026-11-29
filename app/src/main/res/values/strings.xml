@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Telewhisp</string>
+    <string name="alias_calc">Calculator</string>
+    <string name="alias_notes">Notes</string>
+    <string name="alias_weather">Weather</string>
+    <string name="alias_clock">Clock</string>
+    <string name="ch_messages">Messages</string>
+    <string name="ch_messages_quiet">Messages (silent)</string>
+    <string name="ch_calls">Calls</string>
+    <string name="call_answer">Answer</string>
+    <string name="call_decline">Decline</string>
+    <string name="ch_keep">Background connection</string>
+    <string name="keep_text">Running in the background — messages and calls will arrive</string>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#141414</item>
+        <item name="android:colorPrimaryDark">#141414</item>
+        <item name="android:colorAccent">#141414</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+    <!-- the text cursor handle (the drop under the cursor) follows the app's light / dark look so it stays visible -->
+    <style name="HandleOnLight">
+        <item name="android:colorAccent">#141414</item>
+        <item name="android:colorControlActivated">#141414</item>
+    </style>
+    <style name="HandleOnDark">
+        <item name="android:colorAccent">#E6E6E6</item>
+        <item name="android:colorControlActivated">#E6E6E6</item>
+    </style>
+</resources>

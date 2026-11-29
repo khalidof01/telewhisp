@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">Kalkulator</string>
+    <string name="alias_notes">Catatan</string>
+    <string name="alias_weather">Cuaca</string>
+    <string name="alias_clock">Jam</string>
+    <string name="ch_messages">Pesan</string>
+    <string name="ch_messages_quiet">Pesan (senyap)</string>
+    <string name="ch_calls">Panggilan</string>
+    <string name="call_answer">Jawab</string>
+    <string name="call_decline">Tolak</string>
+    <string name="ch_keep">Koneksi latar belakang</string>
+    <string name="keep_text">Berjalan di latar belakang — pesan dan panggilan akan masuk</string>
+</resources>

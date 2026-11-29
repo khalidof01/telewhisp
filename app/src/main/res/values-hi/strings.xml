@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">कैलकुलेटर</string>
+    <string name="alias_notes">नोट्स</string>
+    <string name="alias_weather">मौसम</string>
+    <string name="alias_clock">घड़ी</string>
+    <string name="ch_messages">संदेश</string>
+    <string name="ch_messages_quiet">संदेश (शांत)</string>
+    <string name="ch_calls">कॉल</string>
+    <string name="call_answer">जवाब दें</string>
+    <string name="call_decline">अस्वीकार करें</string>
+    <string name="ch_keep">बैकग्राउंड कनेक्शन</string>
+    <string name="keep_text">बैकग्राउंड में चल रहा है — संदेश और कॉल आते रहेंगे</string>
+</resources>

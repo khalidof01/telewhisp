@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">الحاسبة</string>
+    <string name="alias_notes">الملاحظات</string>
+    <string name="alias_weather">الطقس</string>
+    <string name="alias_clock">الساعة</string>
+    <string name="ch_messages">الرسائل</string>
+    <string name="ch_messages_quiet">الرسائل (صامتة)</string>
+    <string name="ch_calls">المكالمات</string>
+    <string name="call_answer">رد</string>
+    <string name="call_decline">رفض</string>
+    <string name="ch_keep">الاتصال في الخلفية</string>
+    <string name="keep_text">يعمل في الخلفية لتصلك الرسائل والمكالمات</string>
+</resources>

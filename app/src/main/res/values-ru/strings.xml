@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">Калькулятор</string>
+    <string name="alias_notes">Заметки</string>
+    <string name="alias_weather">Погода</string>
+    <string name="alias_clock">Часы</string>
+    <string name="ch_messages">Сообщения</string>
+    <string name="ch_messages_quiet">Сообщения (без звука)</string>
+    <string name="ch_calls">Звонки</string>
+    <string name="call_answer">Ответить</string>
+    <string name="call_decline">Отклонить</string>
+    <string name="ch_keep">Фоновое подключение</string>
+    <string name="keep_text">Работает в фоне — сообщения и звонки будут приходить</string>
+</resources>

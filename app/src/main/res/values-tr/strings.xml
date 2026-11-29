@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">Hesap Makinesi</string>
+    <string name="alias_notes">Notlar</string>
+    <string name="alias_weather">Hava Durumu</string>
+    <string name="alias_clock">Saat</string>
+    <string name="ch_messages">Mesajlar</string>
+    <string name="ch_messages_quiet">Mesajlar (sessiz)</string>
+    <string name="ch_calls">Aramalar</string>
+    <string name="call_answer">Yanıtla</string>
+    <string name="call_decline">Reddet</string>
+    <string name="ch_keep">Arka plan bağlantısı</string>
+    <string name="keep_text">Arka planda çalışıyor — mesajlar ve aramalar gelecek</string>
+</resources>

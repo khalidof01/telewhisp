@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alias_calc">Calculadora</string>
+    <string name="alias_notes">Notas</string>
+    <string name="alias_weather">Tiempo</string>
+    <string name="alias_clock">Reloj</string>
+    <string name="ch_messages">Mensajes</string>
+    <string name="ch_messages_quiet">Mensajes (silencio)</string>
+    <string name="ch_calls">Llamadas</string>
+    <string name="call_answer">Responder</string>
+    <string name="call_decline">Rechazar</string>
+    <string name="ch_keep">Conexión en segundo plano</string>
+    <string name="keep_text">Funcionando en segundo plano: llegarán mensajes y llamadas</string>
+</resources>

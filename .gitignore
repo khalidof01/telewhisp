@@ -1,0 +1,9 @@
+# build output and local files
+build/
+.gradle/
+local.properties
+*.keystore
+*.jks
+desktop/node_modules/
+desktop/dist/
+desktop/app/

@@ -1,0 +1,248 @@
+<title>Telewhisp Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm reading column, Arabic first (RTL) then English (LTR), with a language switch on top */
+:root {
+  --bg: #f7f7fb;
+  --paper: #ffffff;
+  --fg: #1b1b26;
+  --muted: #5d5d70;
+  --line: #e3e3ee;
+  --accent: #4b4ff0;
+  --accent-soft: #ececfe;
+  --f-ar: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  --f-en: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12121a; --paper: #1a1a25; --fg: #ececf4; --muted: #a3a3b8; --line: #2c2c3c; --accent: #9c9dff; --accent-soft: #25254a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12121a; --paper: #1a1a25; --fg: #ececf4; --muted: #a3a3b8; --line: #2c2c3c; --accent: #9c9dff; --accent-soft: #25254a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-en); font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; }
+.brand b { font-size: 1.05rem; display: block; line-height: 1.2; }
+.brand small { color: var(--muted); font-family: var(--f-mono); font-size: .78rem; }
+.switch { display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.switch button { font: 600 .9rem var(--f-en); border: 0; background: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+article { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding-inline: clamp(18px, 5vw, 40px); padding-block: 28px 32px; }
+article[lang="ar"] { font-family: var(--f-ar); direction: rtl; font-size: 17px; }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); line-height: 1.25; margin: 0 0 6px; text-wrap: balance; }
+.date { color: var(--muted); font-size: .9rem; margin: 0 0 22px; }
+.summary { background: var(--accent-soft); border-radius: 12px; padding-inline: 18px; padding-block: 14px; margin-bottom: 8px; }
+.summary p { margin: 0; }
+h2 { font-size: 1.15rem; margin: 30px 0 8px; text-wrap: balance; }
+p, li { max-width: 65ch; }
+ul { padding-inline-start: 1.2em; margin: 8px 0; }
+li { margin-block: 4px; }
+li b { font-weight: 600; }
+.tbl { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .95em; }
+th, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .85em; letter-spacing: .02em; }
+code, .mono { font-family: var(--f-mono); font-size: .9em; direction: ltr; unicode-bidi: isolate; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.mail code { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; user-select: all; }
+.mail button { font: 600 .9rem var(--f-en); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.mail button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 20px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4b4ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none"/></svg>
+      </div>
+      <div><b>Telewhisp</b><small>com.hamsa.chat</small></div>
+    </div>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btnAr" aria-pressed="true">العربية</button>
+      <button type="button" id="btnEn" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <!-- ===================== العربية ===================== -->
+  <article lang="ar" id="ar">
+    <h1>سياسة الخصوصية لتطبيق Telewhisp</h1>
+    <p class="date">آخر تحديث: 16 أكتوبر 2026</p>
+
+    <div class="summary"><p>Telewhisp تطبيق مراسلة يعمل من هاتف إلى هاتف مباشرة، بلا خوادم خاصة بنا وبلا حسابات. لا نجمع أي بيانات عنك، ولا نرى رسائلك، ولا نبيع أو نشارك أي شيء، ولا يحتوي التطبيق على إعلانات أو أدوات تتبّع.</p></div>
+
+    <h2>البيانات المحفوظة على جهازك فقط</h2>
+    <p>يحفظ التطبيق على جهازك، مشفّرةً بتشفير AES-GCM، ما يلي:</p>
+    <ul>
+      <li>اسم المستخدم الذي تختاره وصورة الملف الشخصي (اختيارية).</li>
+      <li>مفاتيح هويتك المشفّرة التي تثبت أنك أنت لأصدقائك.</li>
+      <li>جهات الاتصال والمجموعات والرسائل والملفات والإعدادات.</li>
+    </ul>
+    <p>هذه البيانات لا تُرسل إلينا أبداً، فلا يوجد لدينا خادم يستقبلها. لا نطلب رقم هاتف ولا بريداً إلكترونياً ولا أي معلومات شخصية.</p>
+
+    <h2>كيف تنتقل رسائلك ومكالماتك</h2>
+    <p>تنتقل الرسائل والملفات والمكالمات مباشرة بين جهازك وجهاز الشخص الآخر عبر اتصال مشفّر من طرف إلى طرف (WebRTC). رسائل المجموعات مشفّرة أيضاً بمفتاح مشتق من كلمة سر المجموعة، وموقّعة رقمياً. لا يستطيع أي طرف وسيط قراءة المحتوى.</p>
+
+    <h2>المكتبة</h2>
+    <p>الكتب التي تكتبها تبقى على هاتفك، وتنتقل مباشرة إلى من تختارهم من أصدقائك أو إلى أعضاء مجموعة تختارها. يستطيع القارئ الذي يملك نسخة أن يوصلها فقط إلى قارئ آخر سمحتَ له. كل كتاب موقّع بمفتاحك فلا يمكن تعديله أو نسبته لغيرك. لكشف النسخ يُرسَل إلى أصدقائك، وقد يصل إلى أصدقائهم، ملخص رقمي («بصمة») لكل فصل منشور مع عنوان الكتاب واسمك وتاريخ النشر، ولا يمكن استخراج النص من البصمة. يرى الكاتب إلى أين وصل قرّاؤه وتقييماتهم وتعليقاتهم، ويستطيع القارئ إخفاء تقدّمه من صفحة المكتبة.</p>
+
+    <h2>خدمات خارجية تُستخدم لإنشاء الاتصال</h2>
+    <p>حتى يجد الجهازان بعضهما عبر الإنترنت، يتواصل التطبيق مع خدمات عامة لا نملكها ولا نديرها:</p>
+    <div class="tbl"><table>
+      <tr><th>الخدمة</th><th>الغرض</th><th>ما تراه</th></tr>
+      <tr><td>خوادم STUN من Google</td><td>معرفة عنوان الاتصال العام لجهازك لإنشاء الاتصال المباشر</td><td>عنوان IP الخاص بجهازك فقط، دون أي محتوى</td></tr>
+      <tr><td>وسطاء MQTT عامّون (Eclipse وEMQX وHiveMQ وMosquitto)</td><td>إعادة الاتصال تلقائياً بأصدقائك دون رموز جديدة</td><td>عنوان IP وملاحظات مشفّرة وموقّعة تحت اسم عشوائي يتغيّر يومياً، ولا يمكنهم قراءة محتواها أو معرفة هويتك. إذا كان صديقك غير متصل، تبقى عندهم نسخة مشفّرة من رسالتك النصية حتى تصله ثم تُحذف (أسبوعاً على الأكثر)</td></tr>
+      <tr><td>خدمة ntfy العامة (ntfy.sh وntfy.envs.net)</td><td>شبكة احتياطية لإيصال الرسائل ونداءات الاتصال، وإيصال الصور والفيديو والملفات عندما يتعذّر الاتصال المباشر</td><td>عنوان IP واسم عشوائي، وملاحظات مشفّرة وموقّعة. عندما لا يمكن الاتصال المباشر بصديقك، يُرفع الملف إليها مقفلاً بمفتاح جديد خاص به لا يعرفه إلا أنت وصديقك، فلا تستطيع فتحه، ويُحذف تلقائياً بعد نحو 3 ساعات</td></tr>
+      <tr><td>شبكتك المحلية (Wi-Fi)</td><td>العثور على أصدقائك المتصلين بنفس الشبكة</td><td>إشارات مشفّرة على الشبكة المحلية فقط</td></tr>
+      <tr><td>البلوتوث والأجهزة القريبة (اختياري: بلوتوث منخفض الطاقة على كل الهواتف، وخدمات Google Play على الهواتف التي فيها)</td><td>إيصال الرسائل النصية إلى الأصدقاء القريبين عند انقطاع الإنترنت</td><td>الهواتف القريبة التي عليها Telewhisp ترى اسماً عشوائياً يتغير كل مرة، ورسائل مشفّرة لا تستطيع قراءتها</td></tr>
+      <tr><td>التحقق من التحديثات (نسخة Google Play فقط)</td><td>عند فتح التطبيق يسأل Google Play إن كانت هناك نسخة أحدث، ويعرض نافذة التحديث الخاصة بـ Google Play</td><td>Google Play (يعرف رقم نسخة التطبيق المثبّتة فقط، لا شيء من رسائلك أو جهات اتصالك)</td></tr>
+    </table></div>
+    <h2>البحث عنك بالاسم والرقم (اختياري)</h2>
+    <p>«اسمح للآخرين بإيجادي» مفعّلة افتراضياً، ويمكنك إيقافها في أي وقت من صفحة ملفك الشخصي. عندما تكون مفعّلة يحفظ وسطاء MQTT العامّون وخدمة ntfy بطاقة صغيرة موقّعة فيها: اسمك، ورقمك المكوّن من 6 أرقام، ومفاتيحك العامة، وصورة ملفك الشخصي إن كانت صغيرة. تُحفظ البطاقة تحت عنوانين: واحد مشتق من اسمك ورقمك، وآخر من رقمك وحده، فلا يراها إلا من يكتب رقمك (أو اسمك ورقمك) بالضبط، ولا توجد قائمة بالمستخدمين. طلبات الصداقة التي تصلك مشفّرة بحيث لا يفتحها إلا هاتفك. عند إيقاف الميزة يطلب التطبيق من الوسطاء حذف بطاقتك. وعلى شبكة Wi-Fi نفسها، يردّ هاتفك على بحث «من حولي» بنفس البطاقة دون الصورة.</p>
+    <p>يمكنك إيقاف إعادة الاتصال عبر الإنترنت أو عبر الشبكة المحلية، أو تفعيل وضع «الشبكة المحلية فقط»، من الإعدادات ← الخصوصية. وكما في أي اتصال مباشر، يمكن للشخص الذي تتصل به أن يرى عنوان IP الخاص بجهازك.</p>
+
+    <h2>الصلاحيات ولماذا نطلبها</h2>
+    <ul>
+      <li><b>الكاميرا:</b> لمسح رمز QR الخاص بالاتصال ولمكالمات الفيديو والصور.</li>
+      <li><b>الميكروفون:</b> للمكالمات الصوتية والرسائل الصوتية.</li>
+      <li><b>الإشعارات:</b> لتنبيهك بالرسائل والمكالمات الجديدة.</li>
+      <li><b>العمل في الخلفية والتشغيل عند بدء الهاتف واستثناء البطارية:</b> حتى تصلك الرسائل والمكالمات دون فتح التطبيق، لأنه لا يعتمد على خادم إشعارات. يمكنك إيقاف ذلك من الإعدادات.</li>
+      <li><b>الإنترنت والشبكة المحلية وWi-Fi:</b> للاتصال المباشر بأصدقائك.</li>
+      <li><b>الأجهزة القريبة والبلوتوث والموقع:</b> فقط إذا فعّلت الرسائل عبر البلوتوث. أندرويد يشترط إذن الموقع للعثور على الأجهزة القريبة، لكن Telewhisp لا تقرأ موقعك ولا تحفظه ولا ترسله.</li>
+      <li><b>الإشعار بملء الشاشة:</b> لعرض المكالمة الواردة عندما يكون الهاتف مقفلاً.</li>
+    </ul>
+    <p>لا تُستخدم هذه الصلاحيات إلا عند الحاجة إليها، ولا يُرسل أي شيء منها إلينا.</p>
+
+    <h2>النسخ الاحتياطي</h2>
+    <p>عند إنشاء نسخة احتياطية (يدوية أو تلقائية)، يُحفظ ملف مشفّر في مجلد التنزيلات على جهازك. أنت وحدك من يقرر أين تنقله أو مع من تشاركه.</p>
+
+    <h2>ما لا نفعله</h2>
+    <ul>
+      <li>لا نجمع بيانات شخصية ولا بيانات استخدام ولا بيانات موقع.</li>
+      <li>لا إعلانات، ولا أدوات تحليل، ولا تتبّع.</li>
+      <li>لا نبيع البيانات ولا نشاركها مع أي جهة.</li>
+    </ul>
+
+    <h2>حذف بياناتك</h2>
+    <p>بما أنه لا توجد حسابات ولا خوادم، فكل بياناتك على جهازك. يمكنك حذفها كلها من أسفل صفحة الإعدادات ← «حذف كل البيانات من هذا الجهاز»، أو بإلغاء تثبيت التطبيق. أي نسخة احتياطية حفظتها بنفسك تبقى حتى تحذفها.</p>
+
+    <h2>الأطفال</h2>
+    <p>التطبيق غير موجّه للأطفال دون 13 عاماً، ولا نجمع عن قصد أي بيانات منهم، ولا نجمع بيانات من أي أحد أصلاً.</p>
+
+    <h2>التبرّعات</h2>
+    <p>صفحة «ادعم التطبيق» تعرض بريداً إلكترونياً يمكنك التبرّع له عبر تطبيق PayPal. أي تبرّع يتم داخل PayPal ويخضع لسياسة الخصوصية الخاصة به.</p>
+
+    <h2>التغييرات على هذه السياسة</h2>
+    <p>إذا تغيّرت هذه السياسة سننشر النسخة الجديدة في هذه الصفحة مع تاريخ التحديث.</p>
+
+    <h2>التواصل</h2>
+    <p>لأي سؤال عن الخصوصية، راسلنا على:</p>
+    <div class="mail"><code class="addr">kerfalkhaled7@gmail.com</code><button type="button" class="copy">نسخ</button></div>
+  </article>
+
+  <!-- ===================== English ===================== -->
+  <article lang="en" id="en" hidden>
+    <h1>Telewhisp Privacy Policy</h1>
+    <p class="date">Last updated: October 16, 2026</p>
+
+    <div class="summary"><p>Telewhisp is a phone-to-phone messaging app with no servers of our own and no accounts. We collect no data about you, we cannot see your messages, we sell or share nothing, and the app has no ads or trackers.</p></div>
+
+    <h2>Data stored only on your device</h2>
+    <p>The app keeps the following on your device, encrypted with AES-GCM:</p>
+    <ul>
+      <li>The username you choose and an optional profile picture.</li>
+      <li>Your encrypted identity keys, which prove to your friends that it is you.</li>
+      <li>Your contacts, groups, messages, files and settings.</li>
+    </ul>
+    <p>None of this is ever sent to us; we have no server to receive it. We never ask for a phone number, an email address or any personal details.</p>
+
+    <h2>How your messages and calls travel</h2>
+    <p>Messages, files and calls go directly between your device and the other person's device over an end-to-end encrypted connection (WebRTC). Group messages are also encrypted with a key derived from the group password and digitally signed. No intermediary can read the content.</p>
+
+    <h2>The library</h2>
+    <p>Books you write stay on your phone and travel directly to the friends you choose, or to the members of a group you choose. A reader who has a copy can pass it only to another reader you allowed. Every book is signed with your key, so it can't be changed or claimed by someone else. To catch copies, a numeric summary (a "fingerprint") of each published chapter, with the book's title, your name and the date, is sent to your friends and may reach their friends; the text can't be recovered from a fingerprint. Writers see how far their readers got, their ratings and their comments; a reader can hide their progress from the library page.</p>
+
+    <h2>Outside services used to set up connections</h2>
+    <p>So that two phones can find each other over the internet, the app contacts public services that we do not own or run:</p>
+    <div class="tbl"><table>
+      <tr><th>Service</th><th>Purpose</th><th>What it sees</th></tr>
+      <tr><td>Google STUN servers</td><td>Learning your device's public connection address to set up the direct link</td><td>Your device's IP address only, no content</td></tr>
+      <tr><td>Public MQTT brokers (Eclipse, EMQX, HiveMQ, Mosquitto)</td><td>Reconnecting automatically with your friends without new codes</td><td>Your IP address and encrypted, signed notes under a random name that changes daily; they cannot read them or learn who you are. If your friend is offline, an encrypted copy of your text message waits there until it is delivered and is then deleted (a week at most)</td></tr>
+      <tr><td>Public ntfy service (ntfy.sh and ntfy.envs.net)</td><td>A backup network for messages and reconnection notes, and for delivering photos, videos and files when a direct link isn't possible</td><td>Your IP address, a random name, and encrypted, signed notes. When your friend can't be reached directly, the file is uploaded there locked with its own new key that only you and your friend have, so the service cannot open it; it is deleted automatically after about 3 hours</td></tr>
+      <tr><td>Your local network (Wi-Fi)</td><td>Finding friends on the same network</td><td>Encrypted signals on the local network only</td></tr>
+      <tr><td>Bluetooth and nearby devices (optional: Bluetooth Low Energy on every phone, plus Google Play services on phones that have them)</td><td>Delivering text messages to friends nearby when the internet is down</td><td>Nearby phones running Telewhisp see a random name that changes every time, and encrypted messages they cannot read</td></tr>
+      <tr><td>Update check (Google Play edition only)</td><td>When the app opens it asks Google Play whether a newer version exists and shows Google Play’s own update window</td><td>Google Play (only the installed version number, nothing from your messages or contacts)</td></tr>
+    </table></div>
+    <h2>Being found by name and number (optional)</h2>
+    <p>"Let others find me" is on by default; you can turn it off at any time on your profile page. While it is on, the public MQTT brokers and the ntfy service keep a small signed card with your name, your 6-digit number, your public keys and your profile picture if it is small. The card is stored under two addresses, one made from your name and number and one from your number alone, so only someone who types your number (or your name and number) exactly can read it; there is no list of users. Friend requests sent to you are encrypted so that only your phone can open them. When you turn the feature off, the app asks the brokers to delete your card. On the same Wi-Fi, your phone answers a "people near me" search with the same card, without the picture.</p>
+    <p>You can turn off internet or local-network reconnection, or switch on "local network only", in Settings → Privacy. As with any direct connection, the person you connect with can see your device's IP address.</p>
+
+    <h2>Permissions and why we ask</h2>
+    <ul>
+      <li><b>Camera:</b> to scan the pairing QR code, for video calls and for photos.</li>
+      <li><b>Microphone:</b> for voice calls and voice messages.</li>
+      <li><b>Notifications:</b> to tell you about new messages and calls.</li>
+      <li><b>Background running, start at boot and battery exemption:</b> so messages and calls arrive without opening the app, because it uses no push-notification server. You can turn this off in Settings.</li>
+      <li><b>Internet, local network and Wi-Fi:</b> to connect directly with your friends.</li>
+      <li><b>Nearby devices, Bluetooth and location:</b> only if you turn on messages over Bluetooth. Android requires the location permission to find nearby devices, but Telewhisp never reads, stores or sends your location.</li>
+      <li><b>Full-screen notification:</b> to show an incoming call while the phone is locked.</li>
+    </ul>
+    <p>These permissions are used only when needed, and nothing from them is sent to us.</p>
+
+    <h2>Backups</h2>
+    <p>When you make a backup (manual or automatic), an encrypted file is saved to the Downloads folder on your device. Only you decide where to move it or who to share it with.</p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li>We collect no personal data, usage data or location data.</li>
+      <li>No ads, no analytics, no tracking.</li>
+      <li>We don't sell or share data with anyone.</li>
+    </ul>
+
+    <h2>Deleting your data</h2>
+    <p>There are no accounts and no servers, so all your data is on your device. You can delete all of it at the bottom of Settings → "Delete all data from this device", or by uninstalling the app. Backup files you saved yourself remain until you delete them.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children under 13. We do not knowingly collect data from them, and we collect no data from anyone.</p>
+
+    <h2>Donations</h2>
+    <p>The "Support the app" page shows an email address you can donate to through the PayPal app. Any donation happens inside PayPal and is covered by PayPal's own privacy policy.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we will publish the new version on this page with its update date.</p>
+
+    <h2>Contact</h2>
+    <p>For any privacy question, write to:</p>
+    <div class="mail"><code class="addr">kerfalkhaled7@gmail.com</code><button type="button" class="copy">Copy</button></div>
+  </article>
+
+  <footer>Telewhisp</footer>
+</div>
+
+<script>
+(function () {
+  var ar = document.getElementById('ar'), en = document.getElementById('en');
+  var bA = document.getElementById('btnAr'), bE = document.getElementById('btnEn');
+  function show(l) {
+    ar.hidden = l !== 'ar'; en.hidden = l !== 'en';
+    bA.setAttribute('aria-pressed', l === 'ar'); bE.setAttribute('aria-pressed', l === 'en');
+    document.documentElement.lang = l;
+  }
+  bA.onclick = function () { show('ar'); };
+  bE.onclick = function () { show('en'); };
+  if (location.hash === '#en') show('en');
+  else if (location.hash !== '#ar' && !/^ar/i.test(navigator.language || '')) show('en');
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.onclick = function () {
+      var code = b.parentNode.querySelector('.addr'), txt = code.textContent, label = b.textContent;
+      function done() { b.textContent = '✓'; setTimeout(function () { b.textContent = label; }, 1400); }
+      function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      try { navigator.clipboard.writeText(txt).then(done, select); } catch (e) { select(); }
+    };
+  });
+})();
+</script>
