@@ -217,7 +217,8 @@ final class ChatHeads {
         pileLp.gravity = Gravity.TOP | Gravity.START;
         pileLp.x = onRight ? screenW(c) - pileW(c) + dp(c, PAD - 4) : -dp(c, PAD - 4);
         pileLp.y = dp(c, 96);
-        if (Build.VERSION.SDK_INT >= 26) pileLp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        if (Build.VERSION.SDK_INT >= 30) pileLp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;   // the bubbles may sit beside the camera cutout
+        else if (Build.VERSION.SDK_INT >= 28) pileLp.layoutInDisplayCutoutMode = 1;   // "short edges" on older phones
         touch(c);
         try { wm.addView(pile, pileLp); } catch (Exception e) { pile = null; pileLp = null; return false; }
         return true;

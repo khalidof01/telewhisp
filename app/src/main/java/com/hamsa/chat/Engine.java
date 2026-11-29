@@ -181,14 +181,18 @@ final class Engine {
 
     static boolean alwaysOn(Context c) { return c.getSharedPreferences("hamsa", Context.MODE_PRIVATE).getBoolean("bg", false); }
 
+    /** Colours a system bar on phones before Android 15 (these calls were retired there: the app draws behind the bars itself). */
+    private static void legacyBar(android.view.Window w, String what, int color) {
+        try { android.view.Window.class.getMethod(what, int.class).invoke(w, color); } catch (Exception ignored) { }
+    }
+
     @SuppressWarnings("deprecation")
     static void applyWindow() {
         MainActivity a = ui;
         if (a == null) return;
         try {
             int c = Color.parseColor(barColor);
-            a.getWindow().setStatusBarColor(c);
-            a.getWindow().setNavigationBarColor(c);
+            if (Build.VERSION.SDK_INT < 35) { legacyBar(a.getWindow(), "setStatusBarColor", c); legacyBar(a.getWindow(), "setNavigationBarColor", c); }   // Android 15+: the bars are see-through, the page's own colour shows behind them
             a.paintBars(c);
             if (Build.VERSION.SDK_INT >= 30) {
                 android.view.WindowInsetsController wic = a.getWindow().getInsetsController();

@@ -6165,18 +6165,21 @@ async function startRec() {
 }
 function stopRec(send) {
   if (!rec) return; const r = rec; rec = null;
-  clearInterval(r.timer); cancelAnimationFrame(r.raf); try { r.ac && r.ac.close(); } catch (e) {}
+  clearInterval(r.timer); cancelAnimationFrame(r.raf);
   $('recBar').classList.add('hidden'); $('composer').classList.remove('hidden');
+  // the microphone is let go in one order: the recorder first, then the level meter, then the microphone itself
+  // (closing them all at once could crash the phone's own audio system on some Android 12 phones)
+  const release = () => { try { r.ac && r.ac.close(); } catch (e) {} setTimeout(() => r.stream.getTracks().forEach(tr => tr.stop()), 60); };
   const dur = Math.max(1, Math.round((Date.now() - r.start) / 1000)), longEnough = Date.now() - r.start >= 700;
   r.mr.onstop = () => {
-    r.stream.getTracks().forEach(tr => tr.stop());
+    release();
     if (!send || !longEnough || !r.chunks.length) return;
     const type = (r.mr.mimeType || 'audio/webm').split(';')[0];
     const ext = type.includes('ogg') ? 'ogg' : type.includes('mp4') ? 'm4a' : 'webm';
     const name = 'voice-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.' + ext;
     attachFiles([new File([new Blob(r.chunks, {type})], name, {type})], {voice: true, dur}, r.peer);
   };
-  try { r.mr.stop(); } catch (e) { r.stream.getTracks().forEach(tr => tr.stop()); }
+  try { r.mr.stop(); } catch (e) { release(); }
 }
 $('micBtn').onclick = startRec;
 $('recSend').onclick = () => stopRec(true);
@@ -9205,7 +9208,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? window.ham
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.4.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.4.1', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();
