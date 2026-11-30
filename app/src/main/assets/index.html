@@ -9270,7 +9270,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? window.ham
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.5.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.6.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();
@@ -9742,7 +9742,24 @@ function pushNotif(kind, who, body, tag, mid) {
     if (kind === 'msg' && !quiet && db.contacts[tag]) bubShow(db.contacts[tag], ls.length);
     if (kind === 'group' && !quiet) bubGroup(tag, ls.length);
   }
-  showNotif(title, text, tag || kind, n);
+  const send = () => showNotif(title, text, tag || kind, n);
+  if (NB && NB.notifFace && tag && (kind === 'msg' || kind === 'group')) notifFace(kind, who, String(tag), quiet, send); else send();
+}
+// the friend's (or group's) picture in the notification; none when the notification hides who wrote
+function notifFace(kind, who, tag, quiet, then) {
+  let done = false; const go = () => { if (!done) { done = true; then(); } };
+  const set = (pic, name, col) => { try { NB.notifFace(tag, pic || '', name || '', col || ''); } catch (e) {} };
+  setTimeout(go, 1500);                                   // a picture that won't load must not hold the notification back
+  try {
+    if (quiet || !who) { set('', '', ''); go(); return; }
+    if (kind === 'group') {
+      const gid = tag.replace(/^g-?/, '');
+      if (!groupsDB()[gid]) { set('', '', ''); go(); return; }
+      bubGroupInfo(gid, (g, pic) => { set(pic, g.name || 'Telewhisp', cssHex(colorFor('g' + gid))); go(); });
+      return;
+    }
+    bubPng(cleanPhoto(who.avatar), pic => { set(pic, nameOf(who), cssHex(colorFor(who.id))); go(); });
+  } catch (e) { go(); }
 }
 // a round bubble with the friend's picture floats over the other apps (Messenger's chat heads); tap it to open the chat
 function cssHex(c) { try { const d = document.createElement('i'); d.style.color = c; document.body.append(d); const m = getComputedStyle(d).color.match(/\d+/g); d.remove(); return '#' + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join(''); } catch (e) { return ''; } }

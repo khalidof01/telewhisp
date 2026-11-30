@@ -116,7 +116,7 @@ final class ChatHeads {
     private static int screenH(Context c) { return c.getResources().getDisplayMetrics().heightPixels; }
 
     /** A round picture: the photo, or the first letter on their colour. */
-    private static Bitmap picture(Context c, String avatar, String name, String color) {
+    static Bitmap picture(Context c, String avatar, String name, String color) {
         int s = dp(c, 56);
         Bitmap out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(out);

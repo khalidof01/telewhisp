@@ -156,6 +156,25 @@ final class Notify {
 
     /** The same notification changed without a sound (a message in it was erased). */
     @SuppressWarnings("deprecation")
+    /** The friend's (or group's) round picture for each chat's notification, set by the page just before it notifies. */
+    private static final java.util.Map<String, android.graphics.Bitmap> faces = new java.util.LinkedHashMap<String, android.graphics.Bitmap>(16, .75f, true) {
+        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, android.graphics.Bitmap> e) { return size() > 40; }
+    };
+
+    static void face(Context c, String tag, String pic, String name, String color) {
+        if (tag == null) return;
+        synchronized (faces) {
+            if ((pic == null || pic.isEmpty()) && (name == null || name.isEmpty())) { faces.remove(tag); return; }
+            try { faces.put(tag, ChatHeads.picture(c, pic, name, color)); } catch (Throwable e) { faces.remove(tag); }
+        }
+    }
+
+    private static void withFace(Notification.Builder b, String tag) {
+        if (tag == null) return;
+        android.graphics.Bitmap f; synchronized (faces) { f = faces.get(tag); }
+        if (f != null) try { b.setLargeIcon(f); } catch (Exception ignored) { }
+    }
+
     static void quietUpdate(Context c, String title, String text, String tag) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || !"granted".equals(permission(c)) || tag == null) return;
@@ -170,6 +189,7 @@ final class Notify {
                 .setAutoCancel(true).setOnlyAlertOnce(true).setContentIntent(openApp(c, tag))
                 .setVisibility(Notification.VISIBILITY_PRIVATE).setCategory(Notification.CATEGORY_MESSAGE);
         lines(b, text, title);
+        withFace(b, tag);
         if (Build.VERSION.SDK_INT < 26) b.setDefaults(0);
         try { nm.notify(tag, 2, b.build()); } catch (Exception ignored) { }
     }
@@ -217,6 +237,7 @@ final class Notify {
             b.setDefaults(d).setPriority(sound || vibrate ? Notification.PRIORITY_HIGH : Notification.PRIORITY_DEFAULT);
         }
         lines(b, text, title);
+        if (chat) withFace(b, tag);
         try { nm.notify(tag == null ? "hamsa" : tag, 2, b.build()); } catch (Exception ignored) { }
     }
 
