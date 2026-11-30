@@ -1,7 +1,7 @@
 {
   "name": "hamsa",
   "productName": "Telewhisp",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Telewhisp - private phone-to-phone messaging",
   "author": "Telewhisp",
   "main": "main.js",

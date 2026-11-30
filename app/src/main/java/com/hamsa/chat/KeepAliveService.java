@@ -122,11 +122,15 @@ public class KeepAliveService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        Engine.get(this);           // start the engine if the screen isn't open (e.g. after a reboot)
-        if (intent != null && PULSE.equals(intent.getAction())) {   // the heartbeat: a short moment awake for the links and relays
-            wake(this, PULSE_AWAKE);
-            Engine.js("window.hamsaTick && hamsaTick()");
-        }
+        // start the engine if the screen isn't open (e.g. after a reboot) - right after this returns, not inside it:
+        // building the page engine can take seconds on a weak phone, and Android reports a service that takes
+        // that long to start as "app not responding"
+        final boolean pulse = intent != null && PULSE.equals(intent.getAction());
+        if (pulse) wake(this, PULSE_AWAKE);   // the heartbeat: a short moment awake for the links and relays
+        tick.post(() -> {
+            Engine.get(this);
+            if (pulse) Engine.js("window.hamsaTick && hamsaTick()");
+        });
         running = true;
         KeepAliveJob.schedule(this);  // and a check every 15 minutes, in case the phone ends it anyway
         hold();

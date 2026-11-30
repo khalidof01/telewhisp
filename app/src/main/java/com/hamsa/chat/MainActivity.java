@@ -308,6 +308,8 @@ public class MainActivity extends Activity {
             ChatHeads.closeForApp();
             if (Engine.ui == this && Engine.web != null && Engine.web.getParent() == null) show(Engine.web);   // back from the bubble window
         }
+        // the page engine was dropped after failing several times in a row: build it again now the screen is back
+        if (!isCallScreen() && Engine.web == null) { WebView w = Engine.get(this); Engine.attach(this); show(w); }
         // back on the normal screen while the page was on the call screen: take it back
         if (!isCallScreen() && Engine.ui != this && Engine.web != null) {
             Engine.attach(this); show(Engine.web);

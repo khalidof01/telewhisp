@@ -57,6 +57,7 @@ final class Engine {
     static String barColor = "#FFFFFF";
     static boolean barLight = true, secure = false, overLock = false;
     static volatile String pendingOpen = null;             // a chat to open (from a tapped notification)
+    private static long rebuildAt; private static int rebuilds;   // the page's process ended: how often lately
     static volatile String pendingShare = null;            // things shared in from another app, waiting for the page
 
     static void main(Runnable r) { if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else H.post(r); }
@@ -116,7 +117,23 @@ final class Engine {
             // if Android ends the page's process, start a fresh engine instead of crashing the app
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                main(Engine::rebuild);
+                // not inside this call: building a new engine here held the screen long enough for "app not responding".
+                // A moment later instead, and not over and over if the page keeps failing (a weak phone running out of memory)
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (now - rebuildAt > 60_000) rebuilds = 0;
+                rebuildAt = now;
+                if (++rebuilds <= 3) H.postDelayed(Engine::rebuild, 400L * rebuilds);
+                else {   // give up for now: drop the dead page; it is built again when the app is opened
+                    H.post(() -> {
+                        WebView old = web;
+                        if (old == null) return;
+                        if (old.getParent() instanceof ViewGroup) ((ViewGroup) old.getParent()).removeView(old);
+                        try { old.destroy(); } catch (Exception ignored) { }
+                        if (lan != null) lan.stop();
+                        web = null; lan = null;
+                        if (ui != null && uiVisible) H.postDelayed(() -> { if (web == null) rebuild(); }, 30_000);   // the screen is open: one more try a little later
+                    });
+                }
                 return true;
             }
         });

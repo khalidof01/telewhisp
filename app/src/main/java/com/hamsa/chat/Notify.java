@@ -231,12 +231,17 @@ final class Notify {
     @SuppressWarnings("deprecation")
     static Notification keepAlive(Context c) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= 26 && nm != null && nm.getNotificationChannel(CH_KEEP) == null) {
-            try { nm.deleteNotificationChannel("hamsa_keep"); } catch (Exception ignored) { }
-            NotificationChannel ch = new NotificationChannel(CH_KEEP, c.getString(R.string.ch_keep), NotificationManager.IMPORTANCE_LOW);
-            ch.setSound(null, null);
-            ch.setShowBadge(false);
-            nm.createNotificationChannel(ch);
+        // the channel is (re)made every time, right before use: a service notice whose channel is missing at that
+        // moment is refused by Android ("bad notification for startForeground") and that ends the whole app.
+        // Making a channel that already exists changes nothing the person set for it.
+        if (Build.VERSION.SDK_INT >= 26 && nm != null) {
+            try {
+                if (nm.getNotificationChannel("hamsa_keep") != null) nm.deleteNotificationChannel("hamsa_keep");
+                NotificationChannel ch = new NotificationChannel(CH_KEEP, c.getString(R.string.ch_keep), NotificationManager.IMPORTANCE_LOW);
+                ch.setSound(null, null);
+                ch.setShowBadge(false);
+                nm.createNotificationChannel(ch);
+            } catch (Exception ignored) { }
         }
         Notification.Builder b = builder(c, CH_KEEP)
                 .setSmallIcon(statIcon(c))
