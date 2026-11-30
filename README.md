@@ -52,6 +52,10 @@ npx electron-builder --win
 
 Please write to **kerfalkhaled7@gmail.com** before making it public, so it can be fixed first.
 
+## Child safety
+
+Telewhisp has zero tolerance for child sexual abuse and exploitation. Read our [Child Safety Standards](CHILD_SAFETY.md) and how to report abuse.
+
 ## License
 
 Telewhisp is free software under the [GNU General Public License v3.0](LICENSE). You may study, change and share it; anything built from it must stay open under the same license. The name "Telewhisp" and its logo are not covered by the license and may not be used for other apps.
