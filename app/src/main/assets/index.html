@@ -671,6 +671,9 @@ body.viewing .modal:not(#dlg){z-index:35}   /* options of an open picture show o
 .tabs button{background:transparent;color:var(--ink);font-weight:600}
 .tabs button.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .step{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.cfind{border:1.5px solid var(--accent);border-radius:16px;padding:12px;margin:2px 0 4px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.cfT{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1rem}.cfT .sic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}.cfT .sic svg{width:16px;height:16px}
+.cfMine{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:.82rem;color:var(--muted)}.cfMine code{direction:ltr;unicode-bidi:isolate;color:var(--ink);font-weight:600}.cfMine .mini{padding:4px 8px}
 .step p{margin:0 0 8px;line-height:1.6}
 .step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem;margin-inline-end:6px}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -1448,6 +1451,12 @@ html.bubbleMode #back{display:inline-block}
 <div id="connModal" class="modal hidden">
   <div class="sheet">
     <header><h2 data-i="newConn"></h2><button class="iconbtn" data-close><i data-ic="close"></i></button></header>
+    <div class="cfind">
+      <p class="cfT"><span class="sic" data-ic="search"></span><b data-i="cfT"></b></p>
+      <div class="row" style="margin:0"><input id="cfIn" autocomplete="off" dir="ltr" data-i-ph="cfPh" style="flex:1;min-width:0"><button type="button" id="cfGo" style="flex:none"><i data-ic="search"></i><span data-i="findGo"></span></button></div>
+      <p class="cfMine"><span data-i="cfMine"></span> <code id="cfMy"></code><button type="button" class="ghost mini" id="cfCopy" data-i-title="copy"><i data-ic="copy"></i></button><button type="button" class="ghost mini" id="cfShare" data-i-title="share"><i data-ic="share"></i></button></p>
+    </div>
+    <div class="or" data-i="cfOr"></div>
     <div class="tabs">
       <button data-tab="invite" class="on" data-i="tabInvite"></button>
       <button data-tab="join" data-i="tabJoin"></button>
@@ -4219,6 +4228,18 @@ Object.assign(T.tr,{"reportUser": "Kullanıcıyı bildir", "reportSend": "Bildir
 Object.assign(T.ru,{"reportUser": "Пожаловаться", "reportSend": "Отправить жалобу", "reportAlsoBlock": "Также заблокировать", "reportAsk": "Пожаловаться на «{0}»? Будет подготовлено письмо команде Telewhisp ({1}) с именем и ID. Опишите, что произошло, и по возможности приложите скриншоты. Мы не видим ваши чаты, поэтому ваша жалоба — это доказательство.", "csT": "Безопасность детей и жалобы", "csSub": "Наши правила и как сообщить о насилии", "csText": "Telewhisp придерживается нулевой терпимости к сексуальному насилию и эксплуатации детей (CSAE). Любой такой контент или поведение запрещены. Чтобы сообщить: откройте чат → меню → «Пожаловаться» или напишите нам на {0}. Мы сотрудничаем с властями.", "csRead": "Читать правила", "csClose": "Закрыть"});
 Object.assign(T.id,{"reportUser": "Laporkan pengguna", "reportSend": "Kirim laporan", "reportAlsoBlock": "Blokir juga", "reportAsk": "Laporkan “{0}”? Email ke tim Telewhisp ({1}) akan disiapkan dengan nama dan ID-nya. Jelaskan apa yang terjadi dan lampirkan tangkapan layar jika bisa. Kami tidak bisa melihat obrolanmu, jadi laporanmu adalah buktinya.", "csT": "Keamanan anak & pelaporan", "csSub": "Standar kami dan cara melaporkan pelecehan", "csText": "Telewhisp tidak menoleransi sama sekali pelecehan dan eksploitasi seksual anak (CSAE). Konten atau perilaku semacam itu dilarang. Untuk melapor: buka obrolan → menu → “Laporkan pengguna”, atau email kami di {0}. Kami bekerja sama dengan pihak berwenang.", "csRead": "Baca standar", "csClose": "Tutup"});
 Object.assign(T.hi,{"reportUser": "उपयोगकर्ता की रिपोर्ट करें", "reportSend": "रिपोर्ट भेजें", "reportAlsoBlock": "उसे ब्लॉक भी करें", "reportAsk": "“{0}” की रिपोर्ट करें? Telewhisp टीम ({1}) को उसके नाम और ID के साथ एक ईमेल तैयार होगा। बताएँ क्या हुआ और हो सके तो स्क्रीनशॉट जोड़ें। हम आपकी चैट नहीं देख सकते, इसलिए आपकी रिपोर्ट ही सबूत है।", "csT": "बाल सुरक्षा और रिपोर्ट", "csSub": "हमारे मानक और दुर्व्यवहार की रिपोर्ट कैसे करें", "csText": "Telewhisp बच्चों के यौन शोषण और दुर्व्यवहार (CSAE) को बिल्कुल बर्दाश्त नहीं करता। ऐसी कोई भी सामग्री या व्यवहार वर्जित है। रिपोर्ट करने के लिए: चैट खोलें → मेनू → “उपयोगकर्ता की रिपोर्ट करें”, या {0} पर ईमेल करें। हम अधिकारियों के साथ सहयोग करते हैं।", "csRead": "मानक पढ़ें", "csClose": "बंद करें"});
+T.ar.cfPh='الاسم#123456';T.en.cfPh='name#123456';
+Object.assign(T.ar,{"cfT": "ابحث عن صديقك برمزه", "cfMine": "رمزك:", "cfOr": "أو تبادلا رمز الاتصال"});
+Object.assign(T.en,{"cfT": "Find your friend by their code", "cfMine": "Your code:", "cfOr": "or exchange a connection code"});
+Object.assign(T.fr,{"cfT": "Trouver un ami par son code", "cfMine": "Votre code :", "cfOr": "ou échangez un code de connexion"});
+Object.assign(T.es,{"cfT": "Busca a tu amigo por su código", "cfMine": "Tu código:", "cfOr": "o intercambiad un código de conexión"});
+Object.assign(T.pt,{"cfT": "Encontre seu amigo pelo código", "cfMine": "Seu código:", "cfOr": "ou troquem um código de conexão"});
+Object.assign(T.it,{"cfT": "Trova il tuo amico con il suo codice", "cfMine": "Il tuo codice:", "cfOr": "oppure scambiate un codice di connessione"});
+Object.assign(T.de,{"cfT": "Finde deinen Freund über seinen Code", "cfMine": "Dein Code:", "cfOr": "oder tauscht einen Verbindungscode aus"});
+Object.assign(T.tr,{"cfT": "Arkadaşını koduyla bul", "cfMine": "Kodun:", "cfOr": "ya da bağlantı kodu paylaşın"});
+Object.assign(T.ru,{"cfT": "Найдите друга по его коду", "cfMine": "Ваш код:", "cfOr": "или обменяйтесь кодом подключения"});
+Object.assign(T.id,{"cfT": "Cari temanmu dengan kodenya", "cfMine": "Kodemu:", "cfOr": "atau tukar kode koneksi"});
+Object.assign(T.hi,{"cfT": "अपने दोस्त को उसके कोड से खोजें", "cfMine": "आपका कोड:", "cfOr": "या कनेक्शन कोड बदलें"});
 T.fr.shareTo='Envoyer à…';T.es.shareTo='Enviar a…';T.pt.shareTo='Enviar para…';T.it.shareTo='Invia a…';T.de.shareTo='Senden an…';T.tr.shareTo='Gönder…';T.ru.shareTo='Отправить…';T.id.shareTo='Kirim ke…';T.hi.shareTo='भेजें…';
 Object.assign(T.fr,{openBubble:'Ouvrir en bulle',bubPermAsk:'Autorisez Telewhisp à s’afficher par-dessus les autres applis, puis réessayez'});Object.assign(T.es,{openBubble:'Abrir el chat como burbuja',bubPermAsk:'Permite que Telewhisp se muestre sobre otras apps y vuelve a intentarlo'});Object.assign(T.pt,{openBubble:'Abrir conversa como bolha',bubPermAsk:'Permita que o Telewhisp apareça sobre outros apps e tente de novo'});Object.assign(T.it,{openBubble:'Apri la chat come bolla',bubPermAsk:'Consenti a Telewhisp di apparire sopra le altre app, poi riprova'});Object.assign(T.de,{openBubble:'Chat als Blase öffnen',bubPermAsk:'Erlaube Telewhisp, über anderen Apps zu erscheinen, und versuche es erneut'});Object.assign(T.tr,{openBubble:'Sohbeti baloncuk olarak aç',bubPermAsk:"Telewhisp'in diğer uygulamaların üzerinde görünmesine izin verin ve tekrar deneyin"});Object.assign(T.ru,{openBubble:'Открыть чат во всплывающем окне',bubPermAsk:'Разрешите Telewhisp показываться поверх других приложений и попробуйте снова'});Object.assign(T.id,{openBubble:'Buka chat sebagai gelembung',bubPermAsk:'Izinkan Telewhisp tampil di atas aplikasi lain, lalu coba lagi'});Object.assign(T.hi,{openBubble:'चैट को बबल में खोलें',bubPermAsk:'Telewhisp को दूसरे ऐप्स के ऊपर दिखने की अनुमति दें, फिर से कोशिश करें'});
 Object.assign(T.fr,{obRestore:'Restaurer une sauvegarde',obRestoring:'Restauration…'});Object.assign(T.es,{obRestore:'Restaurar una copia de seguridad',obRestoring:'Restaurando…'});Object.assign(T.pt,{obRestore:'Restaurar um backup',obRestoring:'Restaurando…'});Object.assign(T.it,{obRestore:'Ripristina un backup',obRestoring:'Ripristino…'});Object.assign(T.de,{obRestore:'Sicherung wiederherstellen',obRestoring:'Wird wiederhergestellt…'});Object.assign(T.tr,{obRestore:'Yedeği geri yükle',obRestoring:'Geri yükleniyor…'});Object.assign(T.ru,{obRestore:'Восстановить из резервной копии',obRestoring:'Восстановление…'});Object.assign(T.id,{obRestore:'Pulihkan cadangan',obRestoring:'Memulihkan…'});Object.assign(T.hi,{obRestore:'बैकअप पुनर्स्थापित करें',obRestoring:'पुनर्स्थापित हो रहा है…'});
@@ -6687,7 +6708,18 @@ function openConn(tab) {
   $('inviteBox').classList.add('hidden'); $('answerBox').style.opacity = .5;
   $('answerQR').classList.add('hidden'); $('inviteQR').innerHTML = $('answerQR').innerHTML = '';
   setStatus('connStatus', ''); switchTab(tab || 'invite'); $('connModal').classList.remove('hidden');
+  $('cfIn').value = ''; myHandle().then(h => { $('cfMy').textContent = h || ''; }).catch(() => {});
 }
+// search a friend by their code, right at the top of "Add friend": goes to the find screen with the result
+function cfSearch() {
+  const v = $('cfIn').value.trim();
+  if (!v) { $('cfIn').focus(); return; }
+  closeModals(); openFind(v);
+}
+$('cfGo').onclick = cfSearch;
+$('cfIn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); cfSearch(); } };
+$('cfCopy').onclick = async () => copyText(await myHandle());
+$('cfShare').onclick = () => $('shareHandle').click();
 function switchTab(tb) {
   document.querySelectorAll('#connModal .tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tb));
   $('tab-invite').classList.toggle('hidden', tb !== 'invite'); $('tab-join').classList.toggle('hidden', tb !== 'join');
@@ -9238,7 +9270,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? window.ham
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.4.3', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.5.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();
