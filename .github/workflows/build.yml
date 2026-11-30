@@ -1,0 +1,38 @@
+name: Build check
+
+# Checks that the published source builds. It signs with a throw-away key made on the spot,
+# so the resulting APK is for testing only (the official builds are signed separately).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAMSA_STORE_PASS: testpass
+      HAMSA_KEY_PASS: testpass
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Make a throw-away signing key
+        run: keytool -genkeypair -keystore app/hamsa.keystore -alias hamsa -storepass testpass -keypass testpass -keyalg RSA -keysize 2048 -validity 365 -dname "CN=Telewhisp test"
+
+      - name: Build
+        run: gradle assembleGithubDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telewhisp-test-apk
+          path: app/build/outputs/apk/github/debug/*.apk
+          retention-days: 7
