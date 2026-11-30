@@ -37,6 +37,21 @@ final class Bridge {
 
     Bridge(Context c) { app = c.getApplicationContext(); }
 
+        /** True on weak or old phones (little memory, or Android 9 and older with their older graphics drivers):
+         *  the page then drops its heavy blur effects, which crashed the graphics driver / ran out of memory on some of them. */
+        @JavascriptInterface
+        public boolean lite() {
+            try {
+                if (Build.VERSION.SDK_INT <= 28) return true;
+                android.app.ActivityManager am = (android.app.ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
+                if (am == null) return false;
+                if (am.isLowRamDevice()) return true;
+                android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                return mi.totalMem > 0 && mi.totalMem < 3200L * 1024 * 1024;
+            } catch (Exception e) { return false; }
+        }
+
         @JavascriptInterface
         public void saveData(String json) {
             // written on a thread of its own, newest copy only: the page goes on at once instead of waiting for the disk
