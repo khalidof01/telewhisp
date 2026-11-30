@@ -1,6 +1,6 @@
-# Telewhisp — Child Safety Standards
+# Telewhisp - Private Messenger — Child Safety Standards
 
-**App:** Telewhisp (Google Play: `com.hamsa.chat`)
+**App:** Telewhisp - Private Messenger (Google Play: `com.hamsa.chat`)
 **Last updated:** November 30, 2026
 
 [English](#english) · [العربية](#arabic)
