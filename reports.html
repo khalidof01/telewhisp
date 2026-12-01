@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Telewhisp — البلاغات</title>
+<style>
+:root{--bg:#f6f6f8;--panel:#fff;--ink:#1b1b22;--muted:#666a74;--line:#e2e2e8;--acc:#141414;--accInk:#fff;--warn:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#111114;--panel:#1a1a1f;--ink:#ececf0;--muted:#a0a2ab;--line:#2c2c33;--acc:#f0f0f0;--accInk:#111;--warn:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;direction:ltr;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:.6rem 1rem;background:var(--acc);color:var(--accInk);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.st{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.st.err{color:var(--warn)}
+.rep .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.rep .why{display:inline-block;font-weight:700;color:var(--ink)}
+.rep .why.child{color:var(--warn)}
+.rep .txt{white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere}
+.rep dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:.88rem}
+.rep dt{color:var(--muted)}.rep dd{margin:0;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>بلاغات Telewhisp</h1>
+  <p class="sub">البلاغات تصل مشفّرة. هذه الصفحة تفكّ تشفيرها على جهازك فقط، ولا ترسل مفتاحك لأي مكان.</p>
+
+  <div class="card" id="keyCard">
+    <b>مفتاح فك التشفير</b>
+    <p class="st">الصق المفتاح الخاص (يبدأ بـ {"x":) مرة واحدة. يُحفظ في هذا المتصفح فقط.</p>
+    <textarea id="keyIn" spellcheck="false" placeholder='{"x":"…","y":"…","d":"…"}'></textarea>
+    <div class="row"><button id="keySave">حفظ المفتاح</button></div>
+    <p class="st" id="keySt"></p>
+  </div>
+
+  <div class="card hidden" id="mainCard">
+    <div class="row" style="margin:0"><button id="load">تحميل البلاغات الجديدة</button><button class="ghost" id="forget">نسيان المفتاح</button></div>
+    <p class="st" id="loadSt">الخوادم تحتفظ بالبلاغ نحو 12 ساعة فقط، فافتح الصفحة كل يوم، أو تابع الموضوع في تطبيق ntfy.</p>
+    <details style="margin-top:10px"><summary>فكّ بلاغ منسوخ يدويًا</summary>
+      <textarea id="manIn" spellcheck="false" placeholder="TWR1.…"></textarea>
+      <div class="row"><button class="ghost" id="manGo">فك التشفير</button></div>
+    </details>
+  </div>
+
+  <div id="list"></div>
+</main>
+<script>
+const TOPIC = 'twr-5c0k6p6s2e4g20450k04';
+const SERVERS = ['https://ntfy.sh', 'https://ntfy.envs.net'];
+const WHY = {child: 'سلامة الأطفال', abuse: 'إساءة أو تحرّش', spam: 'رسائل مزعجة أو احتيال', other: 'شيء آخر'};
+const $ = id => document.getElementById(id);
+const store = {get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} }};
+let priv = null;
+const seen = new Map();   // sealed text -> report, so the same report from both servers shows once
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function useKey(txt) {
+  const j = JSON.parse(txt.trim());
+  priv = await crypto.subtle.importKey('jwk', {kty: 'EC', crv: 'P-256', x: j.x, y: j.y, d: j.d, ext: true}, {name: 'ECDH', namedCurve: 'P-256'}, false, ['deriveKey']);
+}
+async function open1(sealed) {
+  const [tag, e, iv, ct] = String(sealed).trim().split('.');
+  if (tag !== 'TWR1') throw new Error('not a report');
+  const epub = await crypto.subtle.importKey('raw', b64(e), {name: 'ECDH', namedCurve: 'P-256'}, false, []);
+  const key = await crypto.subtle.deriveKey({name: 'ECDH', public: epub}, priv, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(iv)}, key, b64(ct))));
+}
+function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+function render() {
+  const list = $('list'); list.textContent = '';
+  const reps = [...seen.values()].sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (!reps.length) { list.append(el('p', 'st', 'لا توجد بلاغات بعد.')); return; }
+  reps.forEach(r => {
+    const c = el('div', 'card rep');
+    const top = el('div', 'top');
+    top.append(el('span', 'why ' + (r.why || ''), WHY[r.why] || r.why || '—'), el('span', '', r.at ? new Date(r.at).toLocaleString('ar') : ''));
+    c.append(top, el('div', 'txt', r.text || '(بدون نص)'));
+    const dl = el('dl');
+    const add = (k, v) => { if (v) { dl.append(el('dt', '', k), el('dd', '', v)); } };
+    if (r.user) { add('المُبلَّغ عنه', r.user.name + (r.user.tag ? '  ' + r.user.tag : '')); add('معرّفه', r.user.id); }
+    add('المُبلِّغ', r.from); add('الإصدار', r.app);
+    c.append(dl); list.append(c);
+  });
+}
+async function take(sealed) {
+  sealed = String(sealed || '').trim();
+  if (!sealed.startsWith('TWR1.') || seen.has(sealed)) return false;
+  try { seen.set(sealed, await open1(sealed)); return true; } catch (e) { return false; }
+}
+async function load() {
+  $('loadSt').className = 'st'; $('loadSt').textContent = 'جارٍ التحميل…';
+  let n = 0, ok = 0;
+  for (const s of SERVERS) {
+    try {
+      const r = await fetch(s + '/' + TOPIC + '/json?poll=1&since=all');
+      if (!r.ok) continue; ok++;
+      for (const line of (await r.text()).split('\n')) {
+        if (!line.trim()) continue;
+        try { const m = JSON.parse(line); if (m.event === 'message' && await take(m.message)) n++; } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  render();
+  $('loadSt').className = ok ? 'st' : 'st err';
+  $('loadSt').textContent = ok ? (n ? 'وصل ' + n + ' بلاغ جديد.' : 'لا بلاغات جديدة الآن.') : 'تعذّر الوصول إلى الخوادم. تحقّق من الاتصال.';
+}
+async function start(txt) {
+  try { await useKey(txt); } catch (e) { $('keySt').className = 'st err'; $('keySt').textContent = 'المفتاح غير صحيح.'; return false; }
+  $('keyCard').classList.add('hidden'); $('mainCard').classList.remove('hidden'); load(); return true;
+}
+$('keySave').onclick = async () => { const v = $('keyIn').value; if (await start(v)) store.set('twrKey', v.trim()); };
+$('forget').onclick = () => { store.del('twrKey'); location.reload(); };
+$('load').onclick = load;
+$('manGo').onclick = async () => { const ok = await take($('manIn').value); render(); if (!ok) alert('لم أستطع فكّ هذا النص.'); };
+const saved = store.get('twrKey'); if (saved) start(saved);
+</script>
+</body>
+</html>

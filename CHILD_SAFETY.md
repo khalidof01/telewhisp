@@ -1,7 +1,7 @@
 # Telewhisp - Private Messenger — Child Safety Standards
 
 **App:** Telewhisp - Private Messenger (Google Play: `com.hamsa.chat`)
-**Last updated:** November 30, 2026
+**Last updated:** December 1, 2026
 
 [English](#english) · [العربية](#arabic)
 
@@ -28,7 +28,8 @@ Telewhisp is a peer-to-peer messenger: messages travel encrypted directly betwee
 
 ### 3. How to report — inside the app
 
-- **Report a user:** open the chat → menu (⋮) → **Report user**. The app prepares a report to our team with that user's name and ID, and lets you **block** them at the same time.
+- **Report a user:** open the chat → menu (⋮) → **Report user**. Choose a reason (including **Child safety**), describe what happened and tap **Send report**. The report is sent **from inside the app**, encrypted, straight to our team, with that user's name and ID, and you can **block** them at the same time.
+- **Send a report without a specific user:** Settings → **Send a report**.
 - **Block:** chat menu → **Block** stops that user from contacting you.
 - **Child safety page in the app:** Settings → **Child safety & reporting** shows these standards and our contact address.
 - **E-mail:** [kerfalkhaled7@gmail.com](mailto:kerfalkhaled7@gmail.com) (subject: "Child safety").
@@ -79,7 +80,8 @@ Telewhisp تطبيق مراسلة من جهاز إلى جهاز: الرسائل 
 
 ### 3. كيف تبلّغ — من داخل التطبيق
 
-- **الإبلاغ عن مستخدم:** افتح المحادثة ← القائمة (⋮) ← **إبلاغ عن المستخدم**. يجهّز التطبيق بلاغًا إلى فريقنا فيه اسم المستخدم ومعرّفه، ويمكنك **حظره** في الوقت نفسه.
+- **الإبلاغ عن مستخدم:** افتح المحادثة ← القائمة (⋮) ← **إبلاغ عن المستخدم**. اختر السبب (ومنه **سلامة الأطفال**)، واكتب ما حدث، ثم اضغط **إرسال البلاغ**. يُرسَل البلاغ **من داخل التطبيق** مشفّرًا إلى فريقنا مباشرة، مع اسم المستخدم ومعرّفه، ويمكنك **حظره** في الوقت نفسه.
+- **بلاغ عام دون مستخدم محدد:** الإعدادات ← **إرسال بلاغ**.
 - **الحظر:** قائمة المحادثة ← **حظر** يمنع هذا المستخدم من التواصل معك.
 - **صفحة سلامة الأطفال في التطبيق:** الإعدادات ← **سلامة الأطفال والإبلاغ**.
 - **البريد:** [kerfalkhaled7@gmail.com](mailto:kerfalkhaled7@gmail.com) (الموضوع: Child safety).
