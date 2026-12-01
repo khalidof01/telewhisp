@@ -59,6 +59,7 @@ public class ShareActivity extends Activity {
                 if (n >= MAX_FILES || u == null) break;
                 try {
                     if ("file".equals(u.getScheme())) continue;               // only content shared through Android, never a raw path
+                    if (u.getAuthority() != null && u.getAuthority().startsWith(getPackageName())) continue;   // never our own private files, even if another app points at them
                     String name = "file", mime = cr.getType(u);
                     long size = -1;
                     try (Cursor cu = cr.query(u, new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {

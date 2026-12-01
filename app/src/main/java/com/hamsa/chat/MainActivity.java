@@ -333,6 +333,9 @@ public class MainActivity extends Activity {
         String w = i == null ? null : i.getStringExtra(Notify.EXTRA_CALL);
         if (w == null) return null;
         i.removeExtra(Notify.EXTRA_CALL);
+        // only the call screen (which other apps can't open) acts on a call: the normal screen can be opened by any
+        // app, and must never answer a ringing call because some other app asked it to
+        if (!isCallScreen() && !Notify.token(this).equals(i.getStringExtra(Notify.EXTRA_TOK))) return null;
         Engine.overLock = true;                       // over the lock screen, screen on
         if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
         else getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
@@ -355,7 +358,9 @@ public class MainActivity extends Activity {
     private String pullOpen(Intent i) {
         String tag = i == null ? null : i.getStringExtra(Notify.EXTRA_OPEN);
         if (tag == null || !tag.matches("[A-Za-z0-9~_-]{1,64}")) return null;
-        i.removeExtra(Notify.EXTRA_OPEN);
+        String tok = i.getStringExtra(Notify.EXTRA_TOK);
+        i.removeExtra(Notify.EXTRA_OPEN); i.removeExtra(Notify.EXTRA_TOK);
+        if (tok == null || !tok.equals(Notify.token(this))) return null;   // not opened by this app itself: ignore
         Engine.pendingOpen = tag;                          // the page asks for it when it is ready…
         return tag;
     }

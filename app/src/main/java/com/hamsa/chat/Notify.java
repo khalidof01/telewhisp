@@ -68,11 +68,23 @@ final class Notify {
     private static PendingIntent openApp(Context c) { return openApp(c, null); }
 
     /** Opens the app; with a tag (a chat), straight into that chat. */
-    static final String EXTRA_OPEN = "hamsaOpen";
+    static final String EXTRA_OPEN = "hamsaOpen", EXTRA_TOK = "hamsaTok";
+
+    /** A secret kept by the app: only screens it opens itself carry it, so another app can't steer it into a chat. */
+    static synchronized String token(Context c) {
+        android.content.SharedPreferences sp = c.getSharedPreferences("hamsa", Context.MODE_PRIVATE);
+        String t = sp.getString("openTok", null);
+        if (t == null) {
+            byte[] b = new byte[16]; new java.security.SecureRandom().nextBytes(b);
+            StringBuilder sb = new StringBuilder(); for (byte x : b) sb.append(String.format("%02x", x));
+            t = sb.toString(); sp.edit().putString("openTok", t).apply();
+        }
+        return t;
+    }
     private static PendingIntent openApp(Context c, String tag) {
         Intent i = new Intent(c, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (tag != null) i.putExtra(EXTRA_OPEN, tag);
+        if (tag != null) i.putExtra(EXTRA_OPEN, tag).putExtra(EXTRA_TOK, token(c));
         int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         return PendingIntent.getActivity(c, tag == null ? 0 : 1000 + (tag.hashCode() & 0xffff), i, f);   // one per chat
     }

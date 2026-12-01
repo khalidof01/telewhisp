@@ -9298,7 +9298,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? window.ham
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.6.1', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.6.2', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();

@@ -32,6 +32,7 @@ public class CallActivity extends MainActivity {
     private void forward(Intent from) {
         Intent i = new Intent(this, MainActivity.class);
         if (from != null && from.getExtras() != null) i.putExtras(from.getExtras());
+        i.putExtra(Notify.EXTRA_TOK, Notify.token(this));   // handed on by the app itself
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         try { startActivity(i); } catch (Exception ignored) { }
     }

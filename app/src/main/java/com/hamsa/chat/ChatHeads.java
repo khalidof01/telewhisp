@@ -774,7 +774,7 @@ final class ChatHeads {
         close(c, false);
         Intent i = new Intent(c, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (tag != null && !tag.isEmpty()) i.putExtra(Notify.EXTRA_OPEN, tag);
+        if (tag != null && !tag.isEmpty()) i.putExtra(Notify.EXTRA_OPEN, tag).putExtra(Notify.EXTRA_TOK, Notify.token(c));
         try { c.startActivity(i); } catch (Exception ignored) { }
         clear(c, null);
     }
