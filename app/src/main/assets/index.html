@@ -671,6 +671,8 @@ body.viewing .modal:not(#dlg){z-index:35}   /* options of an open picture show o
 .tabs button{background:transparent;color:var(--ink);font-weight:600}
 .tabs button.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .step{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+#schedModal .qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}#schedModal .qs button{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:.65rem .5rem;border-radius:14px;line-height:1.3}#schedModal .qs button small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+#schedAt{width:100%;direction:ltr}.schTag{display:inline-flex;align-items:center;gap:3px;color:inherit;font-weight:700}.schTag .svgi{width:12px;height:12px}.msg.sched{opacity:.82}.msg.sched .meta{font-weight:600}
 .rptL{margin:0 0 6px;font-weight:600}.rptWhy{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rptWhy button{padding:.45rem .8rem;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}.rptWhy button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #rptText{font-family:inherit;font-size:.95rem;direction:auto;text-align:start;word-break:normal;overflow-wrap:break-word;min-height:110px}
 .rptChk{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.92rem}.rptChk input{width:auto;margin:0}
@@ -1501,6 +1503,19 @@ html.bubbleMode #back{display:inline-block}
     </section>
     <p class="status" id="connStatus"></p>
     <p class="hint" data-i="codesHint"></p>
+  </div>
+</div>
+
+<!-- Scheduled message: written now, shown to the friend at the chosen time -->
+<div id="schedModal" class="modal hidden">
+  <div class="sheet">
+    <header><h2 data-i="schedT"></h2><button class="iconbtn" data-close><i data-ic="close"></i></button></header>
+    <p class="hint" style="margin:0 0 10px" data-i="schedHint"></p>
+    <div class="qs" id="schedQuick"></div>
+    <p class="rptL" data-i="schedPick"></p>
+    <input type="datetime-local" id="schedAt">
+    <p class="status" id="schedStatus"></p>
+    <div class="row"><button type="button" class="ghost" data-close data-i="cancel"></button><button type="button" id="schedGo"><i data-ic="clock"></i><span data-i="schedGo"></span></button></div>
   </div>
 </div>
 
@@ -2838,6 +2853,7 @@ const SVGI = {
   type: 'M5 7V5h14v2M12 5v14M9 19h6',
   warn: 'M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.5h.01',
   inbox: 'M3.5 13.5l2.6-8a1.5 1.5 0 0 1 1.4-1h9a1.5 1.5 0 0 1 1.4 1l2.6 8V19a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19zM3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   hourglass: 'M7 3h10M7 21h10M8 3v3.5a4 4 0 0 0 1.6 3.2L12 12l2.4-2.3A4 4 0 0 0 16 6.5V3M8 21v-3.5a4 4 0 0 1 1.6-3.2L12 12l2.4 2.3a4 4 0 0 1 1.6 3.2V21',
   vibrate: R(7.5, 3, 9, 18, 2.2) + 'M3.5 9v6M20.5 9v6',
   pulse: 'M3 12h4l2.5-6 5 12 2.5-6h4',
@@ -4263,6 +4279,17 @@ Object.assign(T.tr,{"rptTitle": "Bildirim gönder", "rptTitleU": "“{0}” kull
 Object.assign(T.ru,{"rptTitle": "Отправить жалобу", "rptTitleU": "Пожаловаться на «{0}»", "rptIntro": "Жалоба отправляется команде Telewhisp прямо из приложения в зашифрованном виде. Мы не видим ваши чаты, поэтому опишите понятно, что произошло.", "rptWhy": "Причина", "rptR_child": "Безопасность детей", "rptR_abuse": "Оскорбления или преследование", "rptR_spam": "Спам или мошенничество", "rptR_other": "Другое", "rptPh": "Опишите, что произошло…", "rptSending": "Отправка…", "rptDone": "Жалоба получена. Спасибо, мы рассмотрим её как можно скорее.", "rptFail": "Сейчас отправить не удалось. Проверьте подключение и попробуйте снова или напишите нам на {0}", "rptEmpty": "Сначала опишите, что произошло.", "rptAlt": "Или напишите нам:", "rptRowT": "Отправить жалобу", "rptRowSub": "Сообщите о насилии или угрозе безопасности детей"});
 Object.assign(T.id,{"rptTitle": "Kirim laporan", "rptTitleU": "Laporkan “{0}”", "rptIntro": "Laporanmu terkirim terenkripsi ke tim Telewhisp langsung dari aplikasi. Kami tidak bisa melihat obrolanmu, jadi jelaskan dengan jelas apa yang terjadi.", "rptWhy": "Alasan", "rptR_child": "Keamanan anak", "rptR_abuse": "Pelecehan atau perundungan", "rptR_spam": "Spam atau penipuan", "rptR_other": "Lainnya", "rptPh": "Jelaskan apa yang terjadi…", "rptSending": "Mengirim…", "rptDone": "Laporanmu sudah kami terima. Terima kasih, akan segera kami tinjau.", "rptFail": "Tidak bisa mengirim sekarang. Periksa koneksi lalu coba lagi, atau email kami di {0}", "rptEmpty": "Jelaskan dulu apa yang terjadi.", "rptAlt": "Atau email kami:", "rptRowT": "Kirim laporan", "rptRowSub": "Laporkan pelecehan atau masalah keamanan anak"});
 Object.assign(T.hi,{"rptTitle": "रिपोर्ट भेजें", "rptTitleU": "“{0}” की रिपोर्ट करें", "rptIntro": "आपकी रिपोर्ट ऐप के अंदर से ही, एन्क्रिप्ट होकर सीधे Telewhisp टीम तक पहुँचती है। हम आपकी चैट नहीं देख सकते, इसलिए साफ़ बताएँ कि क्या हुआ।", "rptWhy": "कारण", "rptR_child": "बाल सुरक्षा", "rptR_abuse": "दुर्व्यवहार या उत्पीड़न", "rptR_spam": "स्पैम या धोखाधड़ी", "rptR_other": "कुछ और", "rptPh": "बताएँ क्या हुआ…", "rptSending": "भेजा जा रहा है…", "rptDone": "आपकी रिपोर्ट मिल गई। धन्यवाद, हम जल्द से जल्द इसकी समीक्षा करेंगे।", "rptFail": "अभी भेजा नहीं जा सका। कनेक्शन जाँचकर फिर कोशिश करें, या {0} पर ईमेल करें", "rptEmpty": "पहले बताएँ कि क्या हुआ।", "rptAlt": "या हमें ईमेल करें:", "rptRowT": "रिपोर्ट भेजें", "rptRowSub": "दुर्व्यवहार या बाल सुरक्षा से जुड़ी चिंता बताएँ"});
+Object.assign(T.ar,{"schedT": "جدولة الرسالة", "schedHint": "تصل الرسالة الآن مشفّرة، لكنها تبقى مخفية عند صديقك ولا يصله إشعارها إلا في الوقت الذي تختاره، حتى لو كان هاتفك مطفأً وقتها.", "schedPick": "أو اختر التاريخ والوقت", "schedGo": "جدولة", "schedIn1h": "بعد ساعة", "schedTonight": "الليلة", "schedMorning": "غدًا صباحًا", "schedMidnight": "منتصف الليل", "schedTomorrow": "غدًا", "schedPast": "اختر وقتًا في المستقبل.", "schedFar": "يمكن الجدولة حتى 30 يومًا فقط.", "schedDone": "جُدولت الرسالة، تظهر لصديقك {0}", "schedNow": "إرسال الآن"});
+Object.assign(T.en,{"schedT": "Schedule message", "schedHint": "The message goes out now, encrypted, but stays hidden on your friend’s phone and only shows up, with its notification, at the time you choose — even if your phone is off by then.", "schedPick": "Or pick a date and time", "schedGo": "Schedule", "schedIn1h": "In 1 hour", "schedTonight": "Tonight", "schedMorning": "Tomorrow morning", "schedMidnight": "Midnight", "schedTomorrow": "Tomorrow", "schedPast": "Pick a time in the future.", "schedFar": "You can schedule up to 30 days ahead.", "schedDone": "Scheduled — your friend sees it {0}", "schedNow": "Send now"});
+Object.assign(T.fr,{"schedT": "Programmer le message", "schedHint": "Le message part maintenant, chiffré, mais reste caché sur le téléphone de votre ami et n’apparaît, avec sa notification, qu’à l’heure choisie — même si votre téléphone est éteint à ce moment-là.", "schedPick": "Ou choisissez la date et l’heure", "schedGo": "Programmer", "schedIn1h": "Dans 1 heure", "schedTonight": "Ce soir", "schedMorning": "Demain matin", "schedMidnight": "Minuit", "schedTomorrow": "Demain", "schedPast": "Choisissez une heure future.", "schedFar": "Programmation possible jusqu’à 30 jours.", "schedDone": "Programmé — votre ami le verra {0}", "schedNow": "Envoyer maintenant"});
+Object.assign(T.es,{"schedT": "Programar mensaje", "schedHint": "El mensaje sale ahora, cifrado, pero queda oculto en el teléfono de tu amigo y solo aparece, con su notificación, a la hora que elijas, aunque tu teléfono esté apagado entonces.", "schedPick": "O elige fecha y hora", "schedGo": "Programar", "schedIn1h": "En 1 hora", "schedTonight": "Esta noche", "schedMorning": "Mañana por la mañana", "schedMidnight": "Medianoche", "schedTomorrow": "Mañana", "schedPast": "Elige una hora futura.", "schedFar": "Puedes programar hasta 30 días.", "schedDone": "Programado: tu amigo lo verá {0}", "schedNow": "Enviar ahora"});
+Object.assign(T.pt,{"schedT": "Agendar mensagem", "schedHint": "A mensagem sai agora, criptografada, mas fica oculta no celular do seu amigo e só aparece, com a notificação, na hora escolhida — mesmo que seu celular esteja desligado.", "schedPick": "Ou escolha data e hora", "schedGo": "Agendar", "schedIn1h": "Em 1 hora", "schedTonight": "Hoje à noite", "schedMorning": "Amanhã de manhã", "schedMidnight": "Meia-noite", "schedTomorrow": "Amanhã", "schedPast": "Escolha um horário futuro.", "schedFar": "É possível agendar até 30 dias.", "schedDone": "Agendada — seu amigo verá {0}", "schedNow": "Enviar agora"});
+Object.assign(T.it,{"schedT": "Programma messaggio", "schedHint": "Il messaggio parte ora, cifrato, ma resta nascosto sul telefono del tuo amico e compare, con la notifica, solo all’ora scelta, anche se il tuo telefono è spento.", "schedPick": "Oppure scegli data e ora", "schedGo": "Programma", "schedIn1h": "Tra 1 ora", "schedTonight": "Stasera", "schedMorning": "Domattina", "schedMidnight": "Mezzanotte", "schedTomorrow": "Domani", "schedPast": "Scegli un orario futuro.", "schedFar": "Puoi programmare fino a 30 giorni.", "schedDone": "Programmato: il tuo amico lo vedrà {0}", "schedNow": "Invia ora"});
+Object.assign(T.de,{"schedT": "Nachricht planen", "schedHint": "Die Nachricht geht jetzt verschlüsselt raus, bleibt aber auf dem Handy deines Freundes verborgen und erscheint mit Benachrichtigung erst zur gewählten Zeit – auch wenn dein Handy dann aus ist.", "schedPick": "Oder Datum und Uhrzeit wählen", "schedGo": "Planen", "schedIn1h": "In 1 Stunde", "schedTonight": "Heute Abend", "schedMorning": "Morgen früh", "schedMidnight": "Mitternacht", "schedTomorrow": "Morgen", "schedPast": "Wähle eine Zeit in der Zukunft.", "schedFar": "Planen ist bis zu 30 Tage möglich.", "schedDone": "Geplant – dein Freund sieht sie {0}", "schedNow": "Jetzt senden"});
+Object.assign(T.tr,{"schedT": "Mesajı zamanla", "schedHint": "Mesaj şimdi şifreli olarak gönderilir ama arkadaşının telefonunda gizli kalır ve bildirimiyle birlikte ancak seçtiğin saatte görünür; o sırada telefonun kapalı olsa bile.", "schedPick": "Ya da tarih ve saat seç", "schedGo": "Zamanla", "schedIn1h": "1 saat sonra", "schedTonight": "Bu gece", "schedMorning": "Yarın sabah", "schedMidnight": "Gece yarısı", "schedTomorrow": "Yarın", "schedPast": "İleri bir saat seç.", "schedFar": "En fazla 30 gün sonrasına zamanlanabilir.", "schedDone": "Zamanlandı — arkadaşın {0} görecek", "schedNow": "Şimdi gönder"});
+Object.assign(T.ru,{"schedT": "Отложенное сообщение", "schedHint": "Сообщение отправляется сейчас в зашифрованном виде, но остаётся скрытым на телефоне друга и появляется с уведомлением только в выбранное время — даже если ваш телефон тогда выключен.", "schedPick": "Или выберите дату и время", "schedGo": "Запланировать", "schedIn1h": "Через час", "schedTonight": "Сегодня вечером", "schedMorning": "Завтра утром", "schedMidnight": "В полночь", "schedTomorrow": "Завтра", "schedPast": "Выберите время в будущем.", "schedFar": "Можно запланировать не более чем на 30 дней.", "schedDone": "Запланировано — друг увидит {0}", "schedNow": "Отправить сейчас"});
+Object.assign(T.id,{"schedT": "Jadwalkan pesan", "schedHint": "Pesan terkirim sekarang secara terenkripsi, tetapi tetap tersembunyi di ponsel temanmu dan baru muncul beserta notifikasinya pada waktu yang kamu pilih, meski ponselmu mati saat itu.", "schedPick": "Atau pilih tanggal dan jam", "schedGo": "Jadwalkan", "schedIn1h": "1 jam lagi", "schedTonight": "Malam ini", "schedMorning": "Besok pagi", "schedMidnight": "Tengah malam", "schedTomorrow": "Besok", "schedPast": "Pilih waktu di masa depan.", "schedFar": "Bisa dijadwalkan hingga 30 hari.", "schedDone": "Terjadwal — temanmu melihatnya {0}", "schedNow": "Kirim sekarang"});
+Object.assign(T.hi,{"schedT": "संदेश शेड्यूल करें", "schedHint": "संदेश अभी एन्क्रिप्ट होकर चला जाता है, पर दोस्त के फ़ोन में छिपा रहता है और आपके चुने समय पर ही सूचना के साथ दिखता है — चाहे तब आपका फ़ोन बंद हो।", "schedPick": "या तारीख़ और समय चुनें", "schedGo": "शेड्यूल करें", "schedIn1h": "1 घंटे में", "schedTonight": "आज रात", "schedMorning": "कल सुबह", "schedMidnight": "आधी रात", "schedTomorrow": "कल", "schedPast": "भविष्य का समय चुनें।", "schedFar": "30 दिन तक शेड्यूल कर सकते हैं।", "schedDone": "शेड्यूल हो गया — दोस्त इसे {0} देखेगा", "schedNow": "अभी भेजें"});
 T.ar.cfPh='الاسم#123456';T.en.cfPh='name#123456';
 Object.assign(T.ar,{"cfT": "ابحث عن صديقك برمزه", "cfMine": "رمزك:", "cfOr": "أو تبادلا رمز الاتصال"});
 Object.assign(T.en,{"cfT": "Find your friend by their code", "cfMine": "Your code:", "cfOr": "or exchange a connection code"});
@@ -5266,6 +5293,7 @@ function renderChat() {
     const meta = document.createElement('div'); meta.className = 'meta';
     if (c.pins.includes(m.id) && !m.deleted) meta.insertAdjacentHTML('beforeend', icon('pin'));
     if (m.exp && !m.deleted) meta.insertAdjacentHTML('beforeend', '<span class="ttlTag">' + icon('hourglass') + '</span>');
+    if (m.at && m.from === 'me' && !m.deleted && m.at > Date.now()) { el.classList.add('sched'); const sc = document.createElement('span'); sc.className = 'schTag'; sc.innerHTML = icon('clock'); sc.append(' ' + schedWhen(m.at) + ' · '); meta.append(sc); }
     const mt = document.createElement('span'); mt.textContent = (m.edited && !m.deleted ? t('edited') + ' · ' : '') + tFmt.format(m.ts); meta.append(mt);
     if (m.from === 'me' && !m.deleted && !self) {
       if (tickStyle() === 'circles') { const h = tickHtml(c, m, false); if (h) { const o = document.createElement('span'); o.className = 'outTick'; o.innerHTML = h; el.append(o); el.classList.add('hasOut'); } }   // outside the bubble, under its edge
@@ -5390,15 +5418,16 @@ function sendOp(peerId, op) {
   const c = ensureContact(peerId);
   if (!sendRaw(peerId, op)) {
     c.outbox.push(op); save();
-    if (['purge', 'purgeAll', 'del', 'edit', 'game', 'blkme'].includes(op.type) && c.rv && c.pub) rvSend(c, 'op', {o: op}).catch(() => {});   // so it reaches them now, not only when the link is back
+    if (['purge', 'purgeAll', 'del', 'edit', 'game', 'blkme', 'rel'].includes(op.type) && c.rv && c.pub) rvSend(c, 'op', {o: op}).catch(() => {});   // so it reaches them now, not only when the link is back
   }
 }
 
 // ---------- messaging ----------
-function sendMsg(text) {
+function sendMsg(text, at) {
   setTimeout(() => { try { bdDo('send'); } catch (e) {} }, 0);
   const c = db.contacts[current]; if (!c) return;
   const m = {id: uid(), from: 'me', text, ts: Date.now(), status: 'pending'};
+  if (at && at > Date.now() && !isNotes(c.id)) m.at = at;           // scheduled: the friend's app shows it at that time
   if (c.ttl) { m.ttl = c.ttl; m.exp = m.ts + c.ttl * 1000; }
   if (ctx && ctx.mode === 'reply') { const o = findMsg(c, ctx.mid); if (o) m.reply = {id: o.id, text: previewOf(o).slice(0, 120)}; }
   clearCtx();
@@ -5414,6 +5443,7 @@ function wireMsg(m) {
   if (m.file && m.rf) { o.file = rfMeta(m.file); o.rf = {k: m.rf.k, p: m.rf.p}; }
   if (m.game) o.game = {k: m.game.k};
   if (m.bk) o.bk = m.bk;
+  if (m.at) o.at = m.at;
   return o;
 }
 function trySend(peerId, m) {
@@ -5442,13 +5472,19 @@ function receive(peerId, m) {
   const id = String(m.id || '').slice(0, 64), text = String(m.text || '').slice(0, 20000);
   if (!id || !text) return;
   if (!sendRaw(peerId, ackOf(id)) && c.rv) rvSend(c, 'ack', Object.assign({mid: id}, db.settings.hideDlv ? {q: 1} : {})).catch(() => {});
-  if (c.messages.some(x => x.id === id)) return;
+  if (c.messages.some(x => x.id === id) || (c.held || []).some(x => x.id === id)) return;
   const msg = {id, from:'them', text, ts: Number(m.ts) || Date.now(), rcvAt: Date.now()};
   const r = cleanReply(m.reply); if (r && r.id) msg.reply = r; if (m.fwd) msg.fwd = true; if (m.edited) msg.edited = true;
   const st = cleanSt(m.st); if (st && msg.reply) msg.st = st;
   if (m.game && GAMES[m.game.k]) msg.game = {k: m.game.k, by: peerId, st: 'invite', mv: []};   // a game invite
   if (m.bk) { const bk = pbCleanBk(m.bk); if (bk) msg.bk = bk; }                                // a book or a quote from the public library
   const ttl = cleanTtl(m.ttl); if (ttl) { msg.ttl = ttl; msg.exp = Date.now() + ttl * 1000; }
+  // a scheduled message: kept out of sight (no notification, not in the chat) until its time comes
+  const at = Number(m.at);
+  if (at > Date.now() + 3000 && at < Date.now() + SCHED_MAX + 864e5) {
+    msg.ts = at; msg.hold = at; delete msg.exp;
+    (c.held = c.held || []).push(msg); save(); heldPlan(); return;
+  }
   c.messages.push(msg);
   c.messages.sort((a, b) => a.ts - b.ts);
   if (current !== peerId || document.hidden) c.unread = (c.unread || 0) + (current === peerId ? 0 : 1);
@@ -5521,6 +5557,15 @@ function onOp(peerId, m) {
   if (!db.contacts[peerId]) return;
   if (m.type === 'unfriend') { const nm = nameOf(db.contacts[peerId]); dropFriend(peerId); toast(t('unfriendedMe', nm)); return; }
   const c = ensureContact(peerId); const mid = String(m.mid || ''); const msg = findMsg(c, mid);
+  const hi = (c.held || []).findIndex(x => x.id === mid);
+  if (hi >= 0) {                                          // a scheduled message not shown yet: changed, cancelled or released early
+    const h = c.held[hi];
+    if (m.type === 'edit') { const tx = String(m.text || '').slice(0, 20000); if (tx) h.text = tx; }
+    else if (m.type === 'del' || m.type === 'purge') c.held.splice(hi, 1);
+    else if (m.type === 'rel') { h.hold = Date.now(); h.ts = Date.now(); }
+    save(); heldReveal(); return;
+  }
+  if (m.type === 'rel') return;
   if (m.type === 'edit') {
     if (!msg || msg.from !== 'them' || msg.deleted || msg.file) return;
     const tx = String(m.text || '').slice(0, 20000); if (!tx) return;
@@ -5542,7 +5587,7 @@ function onOp(peerId, m) {
   } else if (m.type === 'purgeAll') {                     // the whole chat erased for both
     notifForget(c.id, null);
     c.messages.forEach(x => { if (x.file) delFile(x.file.id); });
-    c.messages = []; c.pins = []; c.outbox = (c.outbox || []).filter(op => !['edit', 'del', 'react', 'pin', 'purge'].includes(op.type));
+    c.messages = []; c.held = []; c.pins = []; c.outbox = (c.outbox || []).filter(op => !['edit', 'del', 'react', 'pin', 'purge'].includes(op.type));
     c.cleared = true; delete c.draft; delete c.unread;   // no trace: it leaves the list too, until someone writes again
     if (ctx) clearCtx();
     if (current === c.id) { current = null; document.body.classList.remove('chat-open'); }
@@ -5594,6 +5639,7 @@ async function msgAction(act, mid) {
   if (act === 'reply') { ctx = {mode: 'reply', mid}; updateCtxBar(); $('msgIn').focus(); }
   else if (act === 'edit') { ctx = {mode: 'edit', mid}; $('msgIn').value = m.text; autosize(); updateCtxBar(); $('msgIn').focus(); }
   else if (act === 'copy') copyText(m.text);
+  else if (act === 'relNow') { m.at = Date.now(); save(); render(); sendOp(c.id, {type: 'rel', mid}); }
   else if (act === 'fwd') openForward(mid);
   else if (act === 'info') openMsgInfo(c, m);
   else if (act === 'notes') { forwardTo(m, NOTES).then(() => toast(t('savedToNotes'))); }
@@ -5709,6 +5755,7 @@ function openMenu(mid) {
     add('📌', c.pins.includes(mid) ? 'unpin' : 'pin', 'pin');
     if (!m.file) add('📋', 'copyMsg', 'copy');
     if (m.from === 'me' && !m.file) add('✏️', 'edit', 'edit');
+    if (m.from === 'me' && m.at && m.at > Date.now()) add('send', 'schedNow', 'relNow');
     add('🙈', m.hidden ? 'unhideMsg' : 'hideMsg', 'hide');
     add('info', 'msgInfo', 'info');
   }
@@ -6411,7 +6458,7 @@ function setupDC(dc, pc, auto) {
     else if (m.type === 'gfreq') onGroupFriendReq(peerId, m);
     else if (m.type === 'cPut') onCPut(peerId, m);
     else if (m.type === 'cGet') onCGet(peerId, m);
-    else if (['edit', 'del', 'react', 'pin', 'purge', 'purgeAll', 'blkme', 'unfriend'].includes(m.type)) onOp(peerId, m);
+    else if (['edit', 'del', 'react', 'pin', 'purge', 'purgeAll', 'blkme', 'unfriend', 'rel'].includes(m.type)) onOp(peerId, m);
     else if (m.type === 'game') onGameOp(peerId, m);
   }
   dc.onmessage = e => { if (!peerId && verifying) { early.push(e); return; } handle(e); };
@@ -9293,12 +9340,12 @@ $('autoLock').onchange = e => { db.settings.autoLock = e.target.checked; save();
 // auto-lock: one minute after the app goes to the background
 let hiddenAt = 0;
 window.hamsaHidden = () => { flushSave(); if (cam && !(cam.rec)) { if (!cam.blob) closeCam(); }  setTimeout(() => autoBackup(false), 1500); hiddenAt = Date.now(); appBg = true; if (revealed) hideAgain(); if (currentG) { closeGroup(); render(); } };
-window.hamsaVisible = () => { appBg = false; bubClear(''); if (!$('bgModal').classList.contains('hidden')) setTimeout(bgGuardOpen, 300); Object.keys(notifLines).forEach(k => delete notifLines[k]); takePendingOpen(); if (db && db.settings) try { checkBatNag(); } catch (e) {} if (current) setTimeout(() => sendReads(current), 300); if (currentG) scheduleGroupRead(); setTimeout(() => { try { rvKnockAll(); } catch (e) {} }, 800); if (call && call.dir === 'in' && call.state === 'ringing') { if (NB && NB.cancelCall) try { NB.cancelCall(); } catch (e) {} if (!toneTimer) playTone('ring'); } if (hiddenAt && coverRec() && Date.now() - hiddenAt > 20000) showCover(); if (DEK && isLocked() && db && ((leftApp && hiddenAt) || (hiddenAt && db.settings.autoLock && Date.now() - hiddenAt > 60000))) softLock(); leftApp = false; if (hiddenAt && notesOpen && Date.now() - hiddenAt > 30000) { notesOpen = false; if (db) render(); } hiddenAt = 0; if ((!DEK || softLocked) && vault && vault.bio && !$('lockScr').classList.contains('hidden')) { renderBioBtn(); bioAuto(); } };
+window.hamsaVisible = () => { appBg = false; try { heldReveal(); } catch (e) {} bubClear(''); if (!$('bgModal').classList.contains('hidden')) setTimeout(bgGuardOpen, 300); Object.keys(notifLines).forEach(k => delete notifLines[k]); takePendingOpen(); if (db && db.settings) try { checkBatNag(); } catch (e) {} if (current) setTimeout(() => sendReads(current), 300); if (currentG) scheduleGroupRead(); setTimeout(() => { try { rvKnockAll(); } catch (e) {} }, 800); if (call && call.dir === 'in' && call.state === 'ringing') { if (NB && NB.cancelCall) try { NB.cancelCall(); } catch (e) {} if (!toneTimer) playTone('ring'); } if (hiddenAt && coverRec() && Date.now() - hiddenAt > 20000) showCover(); if (DEK && isLocked() && db && ((leftApp && hiddenAt) || (hiddenAt && db.settings.autoLock && Date.now() - hiddenAt > 60000))) softLock(); leftApp = false; if (hiddenAt && notesOpen && Date.now() - hiddenAt > 30000) { notesOpen = false; if (db) render(); } hiddenAt = 0; if ((!DEK || softLocked) && vault && vault.bio && !$('lockScr').classList.contains('hidden')) { renderBioBtn(); bioAuto(); } };
 document.addEventListener('visibilitychange', () => document.hidden ? window.hamsaHidden() : window.hamsaVisible());
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.6.2', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.7.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();
@@ -10347,6 +10394,85 @@ const SOURCE_URL = 'https://github.com/khalidof01/telewhisp';
 const SAFETY_MAIL = 'kerfalkhaled7@gmail.com', SAFETY_URL = SOURCE_URL + '/blob/main/CHILD_SAFETY.md';
 $('csBtn').onclick = async () => { if (await askConfirm(t('csText', SAFETY_MAIL), {icon: 'shield', ok: t('csRead'), no: t('csClose')})) openLink(SAFETY_URL); };
 
+// ---- scheduled messages ----
+// Written now, sent now (sealed like every message), but the friend's app keeps it out of sight and shows it, with its
+// notification, at the chosen time - so it arrives on time even if this phone is off by then.
+const SCHED_MAX = 30 * 864e5;                             // up to 30 days ahead
+function schedWhen(at) {
+  const d = new Date(at), now = new Date(), tm = tFmt.format(d);
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const dd = Math.round((day(d) - day(now)) / 864e5);
+  if (dd === 0) return tm; if (dd === 1) return t('schedTomorrow') + ' ' + tm;
+  return new Intl.DateTimeFormat(lang, {day: 'numeric', month: 'short'}).format(d) + ' ' + tm;
+}
+const schedCan = () => !!current && !currentG && !isNotes(current) && !staged.length && !(ctx && ctx.mode === 'edit') && !!$('msgIn').value.trim();
+function schedLocal(ms) { const d = new Date(ms - new Date(ms).getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 16); }
+function openSched() {
+  const now = new Date(), at = (h, m, addDay) => { const d = new Date(now); d.setHours(h, m, 0, 0); if (addDay || d <= now) d.setDate(d.getDate() + 1); return d.getTime(); };
+  const opts = [
+    ['schedIn1h', Date.now() + 36e5],
+    ['schedTonight', (() => { const d = new Date(now); d.setHours(21, 0, 0, 0); return d > now ? d.getTime() : at(21, 0, true); })()],
+    ['schedMorning', at(8, 0, true)],
+    ['schedMidnight', at(0, 0, true)]
+  ];
+  const q = $('schedQuick'); q.textContent = '';
+  opts.forEach(([k, ms]) => { const b = document.createElement('button'); b.type = 'button'; b.append(t(k)); const sm = document.createElement('small'); sm.textContent = schedWhen(ms); b.append(sm); b.onclick = () => schedSend(ms); q.append(b); });
+  $('schedAt').min = schedLocal(Date.now() + 6e4); $('schedAt').max = schedLocal(Date.now() + SCHED_MAX);
+  $('schedAt').value = schedLocal(Date.now() + 36e5); setStatus('schedStatus', '');
+  $('schedModal').classList.remove('hidden');
+}
+function schedSend(ms) {
+  if (!(ms > Date.now() + 30e3)) { setStatus('schedStatus', t('schedPast'), 'err'); return; }
+  if (ms > Date.now() + SCHED_MAX) { setStatus('schedStatus', t('schedFar'), 'err'); return; }
+  const v = $('msgIn').value.trim(); if (!v || !schedCan()) { closeModals(); return; }
+  closeModals(); sendTyping(false);
+  sendMsg(v, ms); $('msgIn').value = ''; autosize(); renderQuick();
+  toast(t('schedDone', schedWhen(ms)));
+}
+$('schedGo').onclick = () => { const v = $('schedAt').value; schedSend(v ? new Date(v).getTime() : 0); };
+// a long press on the send button schedules the message instead
+(() => {
+  let tm = null, fired = false;
+  const b = $('sendBtn');
+  b.addEventListener('pointerdown', () => { fired = false; clearTimeout(tm); if (!schedCan()) return; tm = setTimeout(() => { fired = true; try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} openSched(); }, 550); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => clearTimeout(tm)));
+  b.addEventListener('click', e => { if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; } }, true);
+  b.addEventListener('contextmenu', e => { if (schedCan()) e.preventDefault(); });
+})();
+// the friend's scheduled messages that waited out of sight: shown when their time comes
+let heldT = null;
+function heldReveal() {
+  if (!db || !db.contacts) return;
+  const now = Date.now(); let any = false;
+  for (const c of Object.values(db.contacts)) {
+    if (!c.held || !c.held.length) continue;
+    const due = c.held.filter(h => h.hold <= now); if (!due.length) continue;
+    c.held = c.held.filter(h => h.hold > now);
+    for (const msg of due) {
+      if (c.messages.some(x => x.id === msg.id)) continue;
+      delete msg.hold; msg.ts = Math.min(msg.ts, now); msg.rcvAt = now;
+      if (msg.ttl) msg.exp = now + msg.ttl * 1000;
+      c.messages.push(msg); c.messages.sort((a, b) => a.ts - b.ts);
+      if (current !== c.id || document.hidden) c.unread = (c.unread || 0) + (current === c.id ? 0 : 1);
+      if (c.cleared) delete c.cleared;
+      any = true;
+      try { notify(c, msg.text, msg.id); } catch (e) {}
+    }
+  }
+  if (any) { save(); render(); if (current) sendReads(current); }
+  heldPlan();
+}
+function heldPlan() {
+  clearTimeout(heldT);
+  if (!db || !db.contacts) return;
+  let next = Infinity;
+  for (const c of Object.values(db.contacts)) for (const h of (c.held || [])) next = Math.min(next, h.hold);
+  if (next === Infinity) return;
+  heldT = setTimeout(heldReveal, Math.max(500, Math.min(next - Date.now(), 6e5)));
+  if (NB && NB.wakeAt) try { NB.wakeAt(String(next)); } catch (e) {}     // Android: wake the app for it even in deep sleep
+}
+setInterval(() => { try { heldReveal(); } catch (e) {} }, 30000);
+setTimeout(() => { try { heldReveal(); } catch (e) {} }, 3000);
 // ---- reports (abuse, child safety, anything else): written and sent from inside the app ----
 // There is no server of ours, so the report travels over the public ntfy relays to a topic only the developer reads.
 // It is sealed first (ECDH P-256 + AES-GCM to the developer's public key): the relay, or anyone else watching that topic,
@@ -10510,7 +10636,7 @@ async function rvHandle(c, m) {
   }
   if (m.k === 'm' && m.d && m.d.w) { receive(c.id, m.d.w); const mid = String(m.d.w.id || '').slice(0, 64); if (m.d.w.file && m.d.w.rf) return;   // a picture/sticker: confirmed only once it is really here (rfFetch)
     if (mid) rvSend(c, 'ack', Object.assign({mid}, db.settings.hideDlv ? {q: 1} : {})).catch(() => {}); return; }                 // a message sent while we were apart
-  if (m.k === 'op' && m.d && m.d.o && ['purge', 'purgeAll', 'del', 'edit', 'blkme', 'unfriend'].includes(m.d.o.type)) { onOp(c.id, m.d.o); return; }
+  if (m.k === 'op' && m.d && m.d.o && ['purge', 'purgeAll', 'del', 'edit', 'blkme', 'unfriend', 'rel'].includes(m.d.o.type)) { onOp(c.id, m.d.o); return; }
   if (m.k === 'op' && m.d && m.d.o && m.d.o.type === 'callNote') { onCallNote(c.id, m.d.o); return; }
   if (m.k === 'op' && m.d && m.d.o && m.d.o.type === 'game') { onGameOp(c.id, m.d.o); return; }
   if (m.k === 'std' && m.d && m.d.d) { stApplyDead(c.id, m.d.d).then(ch => { if (ch) { save(); renderStories(); } }).catch(() => {}); return; }   // a story deleted by its owner
@@ -10763,6 +10889,7 @@ setInterval(() => {
 }, 10000);
 // "always on": the background service calls this every 30 s, even when Android has slowed the page's own timers
 window.hamsaTick = () => {
+  try { heldReveal(); } catch (e) {}
   try {
     for (const l of Object.values(live)) try { if (l.dc.readyState === 'open') l.dc.send('{"type":"ping"}'); } catch (e) {}
     if (db && db.settings && rvOn() && Date.now() - (rv.lastRound || 0) >= power().bg) { rv.lastRound = Date.now(); rvKnockAll(); }

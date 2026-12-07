@@ -37,6 +37,19 @@ public class KeepAliveService extends Service {
         } catch (Exception ignored) { }
     }
 
+    /** Wake the app at a given wall-clock time (a scheduled message to show), even in deep sleep; Android may be a few minutes late. */
+    static void wakeAt(Context c, long wallMs) {
+        try {
+            android.app.AlarmManager am = (android.app.AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (am == null || wallMs <= System.currentTimeMillis()) return;
+            Intent svc = new Intent(c, KeepAliveService.class).setAction(PULSE);
+            int fl = android.app.PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? android.app.PendingIntent.FLAG_IMMUTABLE : 0);
+            android.app.PendingIntent pi = Build.VERSION.SDK_INT >= 26 ? android.app.PendingIntent.getForegroundService(c, 79, svc, fl) : android.app.PendingIntent.getService(c, 79, svc, fl);
+            if (Build.VERSION.SDK_INT >= 23) am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, wallMs, pi);
+            else am.set(android.app.AlarmManager.RTC_WAKEUP, wallMs, pi);
+        } catch (Exception ignored) { }
+    }
+
     // With the screen off, Android lets the processor sleep. Keeping it awake all the time drains the battery (and Google
     // Play counts it against the app), so it is only woken for short moments: when something arrives (a message, a
     // call), and every few minutes for a heartbeat that keeps the links and relays alive. Wi-Fi stays out of power

@@ -542,6 +542,9 @@ final class Bridge {
         public void notifyS(String title, String text, String tag, boolean sound, boolean vibrate, String tone, String label) { Notify.message(app, title, text, tag, sound, vibrate, tone, label); }
 
         @JavascriptInterface
+        public void wakeAt(String ms) { try { KeepAliveService.wakeAt(app, Long.parseLong(ms)); } catch (Exception ignored) { } }
+
+        @JavascriptInterface
         public void notifFace(String tag, String pic, String name, String color) { Notify.face(app, tag, pic, name, color); }
 
         @JavascriptInterface
