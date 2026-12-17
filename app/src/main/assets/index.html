@@ -5413,13 +5413,26 @@ function sendRaw(peerId, obj) {
   try { live[peerId].dc.send(JSON.stringify(obj)); return true; } catch (e) { return false; }
 }
 // edits, deletions, reactions and pins wait in an outbox while the friend is offline
+// deletes and edits must not get lost: a direct link can look open for a while after the other phone went to sleep or
+// changed network, and what is sent into it then is gone. So these always travel by the relays as well, each with its own
+// id so the copy that arrives second is ignored
+const OP_SURE = ['purge', 'purgeAll', 'del', 'edit', 'blkme', 'rel'];
 function sendOp(peerId, op) {
   if (isNotes(peerId)) return;
   const c = ensureContact(peerId);
-  if (!sendRaw(peerId, op)) {
-    c.outbox.push(op); save();
-    if (['purge', 'purgeAll', 'del', 'edit', 'game', 'blkme', 'rel'].includes(op.type) && c.rv && c.pub) rvSend(c, 'op', {o: op}).catch(() => {});   // so it reaches them now, not only when the link is back
-  }
+  if (OP_SURE.includes(op.type) && !op.oid) op.oid = uid();
+  const sent = sendRaw(peerId, op);
+  if (!sent) { c.outbox.push(op); save(); }
+  if (((OP_SURE.includes(op.type)) || (!sent && op.type === 'game')) && c.rv && c.pub) rvSend(c, 'op', {o: op}).catch(() => {});
+}
+// an operation that reached us both directly and through a relay is applied once
+function opSeen(c, m) {
+  const id = m && typeof m.oid === 'string' ? m.oid.slice(0, 40) : '';
+  if (!id) return false;
+  c.seenOps = c.seenOps || [];
+  if (c.seenOps.includes(id)) return true;
+  c.seenOps.push(id); if (c.seenOps.length > 400) c.seenOps.splice(0, c.seenOps.length - 400);
+  return false;
 }
 
 // ---------- messaging ----------
@@ -5556,7 +5569,9 @@ function sendReads(peerId) {
 function onOp(peerId, m) {
   if (!db.contacts[peerId]) return;
   if (m.type === 'unfriend') { const nm = nameOf(db.contacts[peerId]); dropFriend(peerId); toast(t('unfriendedMe', nm)); return; }
-  const c = ensureContact(peerId); const mid = String(m.mid || ''); const msg = findMsg(c, mid);
+  const c = ensureContact(peerId);
+  if (opSeen(c, m)) return;
+  const mid = String(m.mid || ''); const msg = findMsg(c, mid);
   const hi = (c.held || []).findIndex(x => x.id === mid);
   if (hi >= 0) {                                          // a scheduled message not shown yet: changed, cancelled or released early
     const h = c.held[hi];
@@ -9345,7 +9360,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? window.ham
 
 // ---------- appearance: night mode, chat themes, wallpaper, text size ----------
 // Kept in its own small, non-secret record so the look applies even before the lock screen.
-const UI_KEY = 'hamsa_ui', APP_VER = '1.7.0', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
+const UI_KEY = 'hamsa_ui', APP_VER = '1.7.1', SUPPORT_URL = 'mailto:kerfalkhaled7@gmail.com?subject=' + encodeURIComponent('Telewhisp');
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hamsa.chat';
 // which edition this is: 'github' (shared by hand), 'play' (Google Play) or 'web'
 const EDITION = window.hamsaDesktop ? 'windows' : (() => { try { return (NB && NB.flavor && NB.flavor()) || (NB ? 'github' : 'web'); } catch (e) { return NB ? 'github' : 'web'; } })();

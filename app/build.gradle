@@ -10,8 +10,8 @@ android {
         applicationId 'com.hamsa.chat'
         minSdk 24
         targetSdk 36
-        versionCode 101
-        versionName '1.7.0'
+        versionCode 102
+        versionName '1.7.1'
     }
 
     // One fixed signing key, so every new build installs over the old one and keeps your chats.
